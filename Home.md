@@ -5,7 +5,10 @@
 
 ## Lab Notes
 
-[[Lab 1.1 Routing and DMZ]]
+### [[Lab 1.1 Routing and DMZ]]
 
 ***
-## Tool Notes
+## Tool/Machiens Notes
+### [fw01 (vyOS)](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/fw01-%28vyOS%29)
+### [rsyslog](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/rsyslog)
+
