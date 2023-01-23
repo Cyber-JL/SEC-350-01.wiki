@@ -59,4 +59,29 @@
 
 2. one sshed into web01 ssh into log01 from there
 
-        ssh jude@172.16.60.5    
+        ssh jude@172.16.60.5  
+
+# Lab 2.1 Standardizing on Time
+To change the time and date we do the following:
+1. check the current time and data formate by running
+
+this will show the time and date formate of syslogs
+
+       logger -t test timel0nweb02
+       sudo cat /var/log/messages | grep timel0nweb02
+
+1. To change the formate of the time and date of the syslog edit and comment out the following:
+
+       vi /etc/rsyslog.conf
+
+![2023-01-23 14_14_38-VMware Horizon](https://user-images.githubusercontent.com/70959569/214129128-a5f8f28a-1ec1-468d-a155-47e31d80c979.png)
+
+
+1. Then restart rsyslog
+  
+         sudo systemctl restart rsyslog
+
+1. Test to see if it worked
+
+![2023-01-23 14_16_56-Lindale_Lab 2 1 Standardizing on Time - Google Docs](https://user-images.githubusercontent.com/70959569/214129695-6d30a479-1446-4112-90ea-54a58b455ba3.png)
+
