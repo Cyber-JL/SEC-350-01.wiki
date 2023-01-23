@@ -1,8 +1,3 @@
-## Class Notes
-### [[Week 2]]
-
-***
-
 ## Lab Notes
 
 ### [[Lab 1.1 Routing and DMZ]]
