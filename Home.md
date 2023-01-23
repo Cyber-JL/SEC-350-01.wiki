@@ -1,4 +1,9 @@
+## Tech Journal
+
 ## Lab Notes
+### [rsyslog](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/rsyslog)
+### [time settings for various operating system logs](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/time-settings-for-various-operating-system-logs)
+
 
 ### [[Lab 1.1 Routing and DMZ]]
 
@@ -9,5 +14,3 @@
 ### [web01](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/web01)
 ### [log01](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/Log01)
 ### [mgmt01](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/MGMT01)
-### [rsyslog](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/rsyslog)
-### [time settings for various operating system logs](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/time-settings-for-various-operating-system-logs)
