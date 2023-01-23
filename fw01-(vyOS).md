@@ -73,3 +73,26 @@
        commit
        save
        exit
+
+### Configuring fw01 for NAT and DNS Forwarding on fw01 (LAN)
+1. To configure fw01 for NAT and DNS Forwarding on fw01 run the following commands:
+
+       configure
+       set nat source rule 20 description "NAT FROM LAN to WAN"
+       set nat source rule 20 outbound-interface eth0
+       set nat source rule 20 source address 172.16.150.0/24
+       set nat source rule 20 translation address masquerade
+       commit
+       save
+       exit
+
+### Configuring fw01 for DNS forwarding(LAN)
+1. to configure fw01 for DNS forwarding run the following commands: 
+
+       configure
+       set service dns forwarding listen-address 172.16.150.2
+       set service dns forwarding allow-from 172.16.150.0/24
+       set service dns forwarding system
+       commit
+       save
+       exit
