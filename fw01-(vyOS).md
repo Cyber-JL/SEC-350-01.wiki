@@ -75,8 +75,8 @@
        save
        exit
 
-## Lab 2.2 - Syslog Organization on log01 
-### Configuring fw01 for NAT and DNS Forwarding on fw01 (LAN)
+# Lab 2.2 - Syslog Organization on log01 
+## Configuring fw01 for NAT and DNS Forwarding on fw01 (LAN)
 1. To configure fw01 for NAT and DNS Forwarding on fw01 run the following commands:
 
        configure
@@ -88,7 +88,7 @@
        save
        exit
 
-### Configuring fw01 for DNS forwarding(LAN)
+## Configuring fw01 for DNS forwarding(LAN)
 1. to configure fw01 for DNS forwarding run the following commands: 
 
        configure
@@ -98,3 +98,13 @@
        commit
        save
        exit
+
+## Logging Authorization Events
+1. adjust the vyos configuration to send authentication messages from fw01 to log01
+
+       configure
+       set system syslog host 172.15.50.5 facility authpriv level info
+       commit
+       save
+
+1. Exit out of vyos repeatedly until login
