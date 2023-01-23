@@ -75,6 +75,7 @@
        save
        exit
 
+## Lab 2.2 - Syslog Organization on log01 
 ### Configuring fw01 for NAT and DNS Forwarding on fw01 (LAN)
 1. To configure fw01 for NAT and DNS Forwarding on fw01 run the following commands:
 
