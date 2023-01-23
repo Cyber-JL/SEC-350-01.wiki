@@ -1,3 +1,4 @@
+# Lab 2.2 - Syslog Organization on log01
 ## Initial setup
 1. Networking 
    1. mgmt01 should be on the lan interface
@@ -19,4 +20,9 @@
 1. open google and go to remotedesktop.google.come/access
 1. install the remote destkop add-on
 1. create a new remote desktop called mgmt01
-1. create a NAT source rule for LAN on fw01
+1. [create a NAT source rule for LAN on fw01](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/fw01-(vyOS)#lab-22---syslog-organization-on-log01)
+1. in a remote desktop session ssh into log01 from mgmt01
+![2023-01-23 15_11_13-Lindale_ Lab 2 2 - Syslog Organization on log01 - Google Docs](https://user-images.githubusercontent.com/70959569/214139873-3d112ed0-a29d-4fde-bc0d-d54e7ad20398.png)
+
+
+
