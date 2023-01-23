@@ -85,3 +85,7 @@ this will show the time and date formate of syslogs
 
 ![2023-01-23 14_16_56-Lindale_Lab 2 1 Standardizing on Time - Google Docs](https://user-images.githubusercontent.com/70959569/214129695-6d30a479-1446-4112-90ea-54a58b455ba3.png)
 
+# Lab 2.2 - Syslog Organization on log01
+1. test Log01 Organization
+ 
+       logger -t SEC350 Testing web01->log01 custom rsyslog configuration
