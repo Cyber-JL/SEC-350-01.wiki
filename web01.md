@@ -74,7 +74,7 @@ this will show the time and date formate of syslogs
 
        vi /etc/rsyslog.conf
 
-![2023-01-23 14_14_38-VMware Horizon](https://user-images.githubusercontent.com/70959569/214129128-a5f8f28a-1ec1-468d-a155-47e31d80c979.png)
+![2023-01-23 14_22_10-VMware Horizon](https://user-images.githubusercontent.com/70959569/214130626-b493c0ec-37af-42d8-9b3d-cfbccc8c3335.png)
 
 
 1. Then restart rsyslog
