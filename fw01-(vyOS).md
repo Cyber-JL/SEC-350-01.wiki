@@ -1,3 +1,4 @@
+# Lab 1.1 Routing and DMZ
 1. First is to make sure that fw01 is set to the right network adapter in this case there should be three adapters:
 
 ![2023-01-16 14_26_37-VMware Horizon](https://user-images.githubusercontent.com/70959569/212753042-b699fbf2-b294-4701-b12a-09b3856cc09a.png)
