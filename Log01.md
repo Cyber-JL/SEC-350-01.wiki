@@ -6,7 +6,7 @@
 
 ![2023-01-16 14_48_01-VMware Horizon](https://user-images.githubusercontent.com/70959569/212755755-723ac4e2-71ce-4a30-8e81-f7f3666874d4.png)
 
-# RSYSLog
+## RSYSLog
 1. Install rsyslog by running the following command:
 
        sudo yum install rsyslog -y
