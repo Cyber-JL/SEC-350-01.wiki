@@ -58,4 +58,30 @@
 
 2. one sshed into web01 ssh into log01 from there
 
-        ssh jude@172.16.60.5    
+        ssh jude@172.16.60.5 
+
+# Lab 2.2 - Syslog Organization 
+## Custom rsyslog drop in file of log01
+1. run the following command to change directory:
+
+       cd /etc/rsyslog.conf
+
+
+1. in /etc/rsyslog.conf manually pull the provided file using the link https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf:
+
+       wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
+1. This configuration file will dynamically create and name files based upon hostname, date and process name. Input over udp 514 is associated with the RemoteDevice ruleset which in turn uses the dynamic template configuration called “DynFile”.
+1.  restart rsyslog on Log01 and test via web01
+1. then on web01 
+1. test Log01 Organization
+ 
+       logger -t SEC350 Testing web01->log01 custom rsyslog configuration
+
+1. Logging Authorization Events
+   1.  In /etc/rsyslog.d/sec350.conf add the following:
+
+   ![2023-01-23 15_59_27-Lindale_ Lab 2 2 - Syslog Organization on log01 - Google Docs](https://user-images.githubusercontent.com/70959569/214148879-1356cdeb-6688-4dfa-b8f8-b4ce8a4000e7.png)
+
+1. restart rsyslog 
+1. SSH into web01 from mgmt01
+
