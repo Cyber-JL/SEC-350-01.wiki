@@ -108,3 +108,8 @@
        save
 
 1. Exit out of vyos repeatedly until login
+
+## How to change password:
+1. Restart machine
+1. when presented with the VyOS GNU GRUB console screen, choose the *Lost password change option
+1. from there it will ask if you want to reset the password and you just follow the prompts from there.
