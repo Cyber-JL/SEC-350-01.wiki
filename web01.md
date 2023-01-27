@@ -93,8 +93,8 @@ this will show the time and date formate of syslogs
 1. Logging Authorization Events
    1.  In /etc/rsyslog.d/sec350.conf add the following:
 
-![2023-01-23 15_59_27-Lindale_ Lab 2 2 - Syslog Organization on log01 - Google Docs](https://user-images.githubusercontent.com/70959569/214148879-1356cdeb-6688-4dfa-b8f8-b4ce8a4000e7.png)
+   ![2023-01-23 15_59_27-Lindale_ Lab 2 2 - Syslog Organization on log01 - Google Docs](https://user-images.githubusercontent.com/70959569/214148879-1356cdeb-6688-4dfa-b8f8-b4ce8a4000e7.png)
 
-   1. restart rsyslog 
-   1. SSH into web01 from mgmt01
+1. restart rsyslog 
+1. SSH into web01 from mgmt01
 
