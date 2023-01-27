@@ -72,7 +72,8 @@
        wget https://raw.githubusercontent.com/gmcyber/sec350-share/main/03-sec350.conf
 1. This configuration file will dynamically create and name files based upon hostname, date and process name. Input over udp 514 is associated with the RemoteDevice ruleset which in turn uses the dynamic template configuration called “DynFile”.
 1.  restart rsyslog on Log01 and test via web01
-1. then on web01 
+1. then on web01 Modify the rsyslog client configuration on web01 so that authentication events are forwarded to our log server.  Make sure to restart the rsyslog service on web01.  Reminder.  This entry goes on web01 not log01.  If you botch this you will set up a logging loop that will rather quickly fill up log01's hard drive.
+ 
 1. test Log01 Organization
  
        logger -t SEC350 Testing web01->log01 custom rsyslog configuration
@@ -83,5 +84,4 @@
    ![2023-01-23 15_59_27-Lindale_ Lab 2 2 - Syslog Organization on log01 - Google Docs](https://user-images.githubusercontent.com/70959569/214148879-1356cdeb-6688-4dfa-b8f8-b4ce8a4000e7.png)
 
 1. restart rsyslog 
-1. SSH into web01 from mgmt01
 
