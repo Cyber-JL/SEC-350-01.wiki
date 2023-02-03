@@ -9,8 +9,11 @@
 ***
 ## Tool/Machiens Notes
 ### [fw01 (vyOS)](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/fw01-%28vyOS%29)
+### [fw-mgmt](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/fw-mgmt)
 ### [rw01](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/rw01)
 ### [web01](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/web01)
 ### [log01](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/Log01)
 ### [mgmt01](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/MGMT01)
+### [mgmt02](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/mgmt02) 
 ### [wazuh](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/Wazuh)
+### [wsk01](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/wsk01)
