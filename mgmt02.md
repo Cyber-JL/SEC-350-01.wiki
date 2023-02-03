@@ -1,3 +1,4 @@
+# 3.1 Segmentation 1
 ## Configuration
        Network adapter1: SEC350-01-MGMT-jude.lindale
        IP Address:  172.16.200.11
