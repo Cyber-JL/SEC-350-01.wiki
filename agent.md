@@ -16,7 +16,7 @@
 
 [/agentless](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/-agentless)
 
-[[/backup]]
+[[backup]]
 
 [/bin]()
 
