@@ -1,3 +1,5 @@
+# [Pre installation firewall commands](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/3.1-Segmentation-1#rip-on-fw1-and-fw-mgmt)
+
 ## Installation
 
        curl -sO https://packages.wazuh.com/4.3/wazuh-install.sh && sudo bash ./wazuh-install.sh -a
@@ -23,4 +25,22 @@
          sudo systemctl daemon-reload
          sudo systemctl enable wazuh-agent
          sudo systemctl start wazuh-agent
+
+
+## Agent Directory Structure
+Loaded: /usr/lib/systemd/systme/wazuh-agent.service
+
+Process: ExecStart: /usr/bin/env /var/ossec/bin/wazuh-control
+
+CGroup: /system.slice/wazuh-agent.service 
+
+          /var/ossec/bin/wazuh-execd
+
+          /var/ossec/bin/wazuh-agentd
+
+          /var/ossec/bin/wazuh-syscheckd
+
+          /var/ossec/bin/wazuh-logcollector
+
+          /var/ossec/bin/wazuh-moduelsd
 
