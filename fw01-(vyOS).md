@@ -113,3 +113,14 @@
 1. Restart machine
 1. when presented with the VyOS GNU GRUB console screen, choose the *Lost password change option
 1. from there it will ask if you want to reset the password and you just follow the prompts from there.
+
+# Lab 3.1 Segmentation 1
+
+       configure
+       set service dns forwarding allow-from 172.16.200.0/28
+       set nat source rule 30 description "NAT FROM MGMT to WAN"
+       set nat source rule 30 outbound-interface eth0
+       set nat source rule 30 source address 172.16.200.0/28
+       set nat source rule 30 translation address masquerade
+       commit
+       save
