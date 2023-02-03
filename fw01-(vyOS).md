@@ -124,3 +124,7 @@
        set nat source rule 30 translation address masquerade
        commit
        save
+
+## RIP on FW1
+       set protocols rip interface eth2
+       set protocols rip network 172.16.50.0/29
