@@ -128,3 +128,11 @@
 ## RIP on FW1
        set protocols rip interface eth2
        set protocols rip network 172.16.50.0/29
+
+## Update client logging configurations
+       configure
+       delete system syslog host 172.16.50.5
+       commit
+       save
+       exit
+
