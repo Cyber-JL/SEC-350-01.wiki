@@ -126,22 +126,5 @@ this will show the time and date formate of syslogs
          sudo systemctl start wazuh-agent
 
 ## Agent Directory Structure
-
-Loaded: /usr/lib/systemd/systme/wazuh-agent.service
-
-Process: ExecStart: /usr/bin/env /var/ossec/bin/wazuh-control
-
-CGroup: /system.slice/wazuh-agent.service 
-
-          /var/ossec/bin/wazuh-execd
-
-          /var/ossec/bin/wazuh-agentd
-
-          /var/ossec/bin/wazuh-syscheckd
-
-          /var/ossec/bin/wazuh-logcollector
-
-          /var/ossec/bin/wazuh-moduelsd
-
-
+[[agent]]
 
