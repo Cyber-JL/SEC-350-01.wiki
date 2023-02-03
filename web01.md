@@ -98,3 +98,9 @@ this will show the time and date formate of syslogs
 1. restart rsyslog 
 1. SSH into web01 from mgmt01
 
+# 3.1 Segmentation 1
+## Update client logging configurations
+
+       cd /etc/rsyslog.d
+       sudo rm sys350.conf
+
