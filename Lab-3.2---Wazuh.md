@@ -14,11 +14,13 @@
    - linux
    - Run this command on your web01 server
 
-       sudo WAZUH_MANAGER='localhost' WAZUH_AGENT_GROUP='linux' yum install https://packages.wazuh.com/4.x/yum5/x86_64/wazuh-agent-4.3.10-1.el5.x86_64.rpm
+
+          sudo WAZUH_MANAGER='localhost' WAZUH_AGENT_GROUP='linux' yum install https://packages.wazuh.com/4.x/yum5/x86_64/wazuh-agent-4.3.10-1.el5.x86_64.rpm
+
 
    - Start the Wazuh agent on web01
 
-      sudo systemctl daemon-reload
-      sudo systemctl enable wazuh-agent
-      sudo systemctl start wazuh-agent
+         sudo systemctl daemon-reload
+         sudo systemctl enable wazuh-agent
+         sudo systemctl start wazuh-agent
 
