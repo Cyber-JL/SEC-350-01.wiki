@@ -14,6 +14,8 @@
 
 ***
 ## Tool/Machiens Notes
+![Lindale_Network diagram](https://user-images.githubusercontent.com/70959569/217096171-3817e3d1-f437-445f-8bae-d38821fa380a.jpg)
+
 ### [fw01 (vyOS)](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/fw01-%28vyOS%29)
 ### [fw-mgmt](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/fw-mgmt)
 ### [rw01](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/rw01)
