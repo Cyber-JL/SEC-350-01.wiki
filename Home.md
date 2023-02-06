@@ -1,3 +1,4 @@
+## [[SEC-350-01 class notes]]
 ## Tech Journal
 ### [rsyslog](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/rsyslog)
 ### [time settings for various operating system logs](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/time-settings-for-various-operating-system-logs)
