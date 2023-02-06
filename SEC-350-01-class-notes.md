@@ -167,3 +167,68 @@
     * Server 2019
 
 ![unnamed (2)](https://user-images.githubusercontent.com/70959569/217005103-61ffa22a-176b-4501-86ba-d7222994d8ac.png)
+
+# Week 4 Network Firewall
+## week 3 issues
+* DNS, it is always DNS
+* What is APT
+   * Attacker has goals and means to achieve them. $, expertise, and movement.
+   * Sony. What was the goal?
+      * revenge attack for the movie "the interview"
+## Zones
+* vtOS and many other firewall vendors have a implemented zone-based firewalls. In this case, each zone is tied to an ethernet interface:
+* fw01 has 3 interfaces:  LAN, WAN and DMZ, thus we have three zones, and each zone is tied to an interface
+* fw-mgmt has two interfaces:  LAN and MGMT, so two zones each tied to an interface
+## Zone Policy
+Zones can communicate with one another.
+* Traffic from Zone A → B gets its own firewall definition
+* Traffic from Zone B → A also gets its own independent firewall definition
+## DMZ from WAN
+WAN -> to -> DMZ firewall
+* allow TCP/80 from WAN to web01
+* start your first substantive fule at 10 and increment by 10
+* rule 1 reserved for either allowing all or just establish
+* the return stamp
+   * allow connections initiated and allowed from within the DMZ to return back through the WAN interface (state established), usually rule 1
+
+DMZ -> to -> WAN
+* allow existing and allowed connections from the WAN to return through the firewall
+* later we will need to allow things such as NTP and software update through
+
+## All firewall definitions (8 total firewalls)
+
+### fw01
+* WAN to DMZ
+* DMZ to WAN
+* DMZ to LAN
+* LAN to DMZ
+* LAN to WAN
+* WAN to LAN
+
+### fw-mgmt
+* LAN to MGMT
+* MGMT to LAN
+
+## VyOs Firewall Major Steps
+4 Step Process
+1. create the zones - one per interface
+   1. 1. “set zone-policy zone WAN interface eth0”
+1. create the firewall 
+   1. 1. One in each direction between each zone
+     1. 1. 1.  set firewall name WAN-to-DMZ default-action drop
+  1. 1.  So, if two interfaces/zone = 2 firewalls
+  1. 1. Three interfaces/zones = 6 firewalls
+1. assign the firewalls to zones
+   1. 1. E.g. set zone-policy zone DMZ from WAN firewall name  WAN-to-DMZ
+1. Create the rules in the firewall
+   1. 1. set firewall name DMZ-to-WAN rule X ….
+
+## Technicque - deny, log, and debug
+Start all firewall exercises with a default drop and log and only open up those ports and protocols that are required for operation.
+
+Try an operation you wish to work, and monitor the firewall logs (/var/log/messages) to find out exactly which firewall needs to be adjusted.  Be as specific as possible using filters such as:
+* Destination or Source Address
+* Destination or Source Port
+* Protocol
+* Descriptions!
+
