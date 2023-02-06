@@ -6,6 +6,7 @@
 ***
 ## Lab Notes
 ### [[Lab 1.1 Routing and DMZ]]
+### [[Lab 2.1 Standardizing on Time]]
 ### [[3.1 Segmentation 1]]
 ### [[Lab 3.2 - Wazuh]]
 ### [[Lab 4.1 Network Firewalls 1]]
