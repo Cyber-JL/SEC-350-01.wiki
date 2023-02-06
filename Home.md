@@ -8,6 +8,7 @@
 ### [[Lab 1.1 Routing and DMZ]]
 ### [[3.1 Segmentation 1]]
 ### [[Lab 3.2 - Wazuh]]
+### [[Lab 4.1 Network Firewalls 1]]
 
 ***
 ## Tool/Machiens Notes
