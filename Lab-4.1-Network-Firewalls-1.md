@@ -167,3 +167,45 @@
       set zone-policy zone MGMT from LAN firewall name 'LAN-to-MGMT'
       set zone-policy zone MGMT interface 'eth1'
 
+# Debugging Firewall Blocks
+Sometimes, traffic is blocked that is intended to allow. To debug do the folllowing:
+
+      tail -f /var/logs/messages
+
+- Identify the log in question
+
+- Take a note of:
+   - Hostname 
+   - Firewall name/rule (MGMT-to-LAN-default-D)
+   - eth interfaces in use (eth0/eth1)
+   - Source (and/or destination) IP address (172.16.200.11)
+   - Protocol (ICMP)
+   - Port (N/a)
+
+# Exporting VyOS configurations
+1. Generate the text file containing the configuration
+
+      show configuration commands | grep -v "syslog global|ntp|login|console|config|hw-id|loopback|conntrack" > fw-mgmt-week4.txt
+
+1. SCP this file to machine with Git installed
+
+      scp fw-mgmt-week4.txt jude@172.16.150.10:/home/jude
+
+1. Move the file into the correct GitHub repository folder
+
+      mv fw-mgmt-week4.txt /SEC-350/fw-mgmt.week4.config.txt
+
+1. Git add
+
+      git add fw-mgmt.week4.config.txt
+
+1. Git commit
+
+      git commit -m week 4 firewall configs
+
+# Git push
+
+      git push
+
+
+
