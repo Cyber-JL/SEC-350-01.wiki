@@ -159,7 +159,7 @@
        set zone-policy zone WAN from DMZ firewall name DMZ-to-WAN 
        set zone-policy zone DMZ from WAN firewall name WAN-to-DMZ 
 
-## Allow HTTP Traffic
+### Allow HTTP Traffic
 - allow HTTP traffic by creating a rule for the WAN-to-DMZ firewall
 
       set firewall name WAN-to-DMZ rule 10 action accept
@@ -176,9 +176,9 @@
 
 - Now ping should work. Make sure to delete the welcome.conf file from /etc/httpd/conf.d/, and create an index.html file with a basic header in /var/www/html/
 
-# Point-to-Point LAN and DMZ configurations
+## Point-to-Point LAN and DMZ configurations
 
-## LAN-to-DMZ
+### LAN-to-DMZ
 
       set firewall name LAN-to-DMZ default-action 'drop'
       set firewall name LAN-to-DMZ enable-default-log
@@ -210,18 +210,37 @@
       set firewall name DMZ-to-LAN rule 10 destination port '1514,1515'
       set firewall name DMZ-to-LAN rule 10 protocol 'tcp'
 
-# Point-to-Point WAN and LAN configurations
-## LAN-to-WAN
+## Point-to-Point WAN and LAN configurations
+### LAN-to-WAN
 
       set firewall name LAN-to-WAN default-action 'drop'
       set firewall name LAN-to-WAN enable-default-log
 
       set firewall name LAN-to-WAN rule 1 action 'accept'
 
-## WAN-to-LAN
+### WAN-to-LAN
 
       set firewall name WAN-to-LAN default-action 'drop'
       set firewall name WAN-to-LAN enable-default-log
 
       set firewall name WAN-to-LAN rule 1 action 'accept'
       set firewall name WAN-to-LAN rule 1 state established 'enable'
+
+## Policy Zones
+### LAN 
+
+      set zone-policy zone LAN from DMZ firewall name 'DMZ-to-LAN'
+      set zone-policy zone LAN from WAN firewall name 'WAN-to-LAN'
+      set zone-policy zone LAN interface 'eth2'
+
+### WAN
+
+      set zone-policy zone WAN from DMZ firewall name 'DMZ-to-WAN'
+      set zone-policy zone WAN from LAN firewall name 'LAN-to-WAN'
+      set zone-policy zone WAN interface 'eth0'
+
+### DMZ
+
+      set zone-policy zone DMZ from LAN firewall name 'LAN-to-DMZ'
+      set zone-policy zone DMZ from WAN firewall name 'WAN-to-DMZ'
+      set zone-policy zone DMZ interface 'eth1'
