@@ -12,6 +12,7 @@
 
 - Create and link firewall zones to interfaces (eth0, eth1, eth2)
 
+
        set zone-policy zone WAN interface eth0
        set zone-policy zone DMZ interface eth1
        set zone-policy zone LAN interface eth2
@@ -21,6 +22,7 @@
 ## Creating Firewalls for WAN-to-DMZ and DMZ-to-WAN
 - Next we need to create the firewalls for the zones, and disallow all traffic that isn't defined.
 
+      
        set firewall name WAN-to-DMZ default-action drop
        set firewall name DMZ-to-WAN default-action drop
        set firewall name WAN-to-DMZ enable-default-log 
@@ -34,6 +36,8 @@
 ## Allow HTTP Traffic
 - allow HTTP traffic by creating a rule for the WAN-to-DMZ firewall
 
+      set firewall name WAN-to-DMZ rule 1 state established 'enable'
+      set firewall name WAN-to-DMZ rule 10 action 'accept'
       set firewall name WAN-to-DMZ rule 10 action accept
       set firewall name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"
       set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3
