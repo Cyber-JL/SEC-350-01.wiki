@@ -232,5 +232,29 @@ Try an operation you wish to work, and monitor the firewall logs (/var/log/messa
 * Protocol
 * Descriptions!
 
+# Week 6 Port Forwarding and Jump Boxes
+## Port Forwarding
+- rw01 browsed to eth0 on fw01
+   - static route is gone to 50 network
+   - tcp 80 is redirected to the desired host (web01)
+- similar for ssh access to the jump host
+- fw01 cannot listen on eth0:22 AND forward 22 to jump so adjust the ssh listen address to an internal one
+
+## Jump box
+- A jump server, jump host or jump box is a system on a network used to access and manage devices in a separate security zone. A jump server is a hardened and monitored device that spans two dissimilar security zones and provides a controlled means of access between them. The most common example is managing a host in a DMZ from trusted networks or computers.
+- https://en.wikipedia.org/wiki/Jump_server
+
+## The Basics
+The Jump Box is:
+- on the DMZ
+   - Typically SSH and sometimes RDP
+- Reached by Port Forwarding
+- Immune to brute force password attack
+   - ssh keys
+- Heavily monitored
+- Jump User is unprivileged
+- Restricted in its ability to communicate to the necessary requirements
+
+
 
 
