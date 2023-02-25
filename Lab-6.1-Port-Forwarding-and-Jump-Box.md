@@ -88,14 +88,14 @@ WAN-to-DMZ
 ## Passwordless User on jump
 - On jump run the following 
 
-       sudo useradd -mk /etc/skel -s /bin/bash -d /home/paul-jump paul-jump
+       sudo useradd -mk /etc/skel -s /bin/bash -d /home/jude-jump jude-jump
        Sudo -i
-       Cd /home/paul-jump
+       Cd /home/jude-jump
        Mkdir .ssh
 
 ### Copy pub key from rw01 to jump
 
-       sftp jude@10.0.17.27:/home/jude/keys/jump-jude.pub jump-jude.pub
+       sftp jude@10.0.17.119:/home/jude/keys/jump-jude.pub jump-jude.pub
        scp ./jump-jude.pub jude@172.16.50.4:
 
 On jump:
@@ -118,3 +118,7 @@ jump:
        sudo systemctl daemon-reload
        sudo systemctl enable wazuh-agent
        sudo systemctl start wazuh-agent
+
+# Reflection:
+
+There were two major things that gave me trouble creating the passwordless user and getting the ssh key over to Jump. To overcome the passwordless user I ended up doing research for about an hour doing trial and error until it finally worked. It ended up that I hadn't done the passwordless user quite properly and that was causing issues with the ssh aspect of the lab.
