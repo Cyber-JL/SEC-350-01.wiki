@@ -1,3 +1,6 @@
+# Demo Video
+https://watch.screencastify.com/v/nAuA1ScBVKWGTzjgTUNq
+
 # Installation
 - To install Osquer on CentOS 7 run the following:
 
