@@ -1,8 +1,8 @@
 # Systems:
-- traveler -  A WAN based road warrior user running Windows 10. (this replaces the linux rw01)
-- edge01 - A vyOS Firewall with three interfaces (WAN, DMZ, LAN).  You will need to add an interface using vCenter. (this replaces fw01)
-- nginx01 - A DMZ based nginx web server running Ubuntu (this replaces web01 and apache)
-- dhcp01 - A LAN based dhcp server running Ubuntu
+- traveler-jude -  A WAN based road warrior user running Windows 10. (this replaces the linux rw01)
+- edge01-jude - A vyOS Firewall with three interfaces (WAN, DMZ, LAN).  You will need to add an interface using vCenter. (this replaces fw01)
+- nginx01-jude - A DMZ based nginx web server running Ubuntu (this replaces web01 and apache)
+- dhcp01-jude - A LAN based dhcp server running Ubuntu
 
 # Requirements:
 - All systems should have an accurate hostname.
@@ -19,8 +19,23 @@
 - dhcp01 should serve a pool of dhcp addresses to the LAN from .100 to .150.
 - WKS1 should use dhcp addressing
 
+# First
+- Type the hostnamectl command : `sudo hostnamectl set-hostname newNameHere`
+- Delete the old name and setup new name.
+- Next Edit the /etc/hosts file: `sudo nano /etc/hosts`
+- Replace any occurrence of the existing computer name with your new hostname.
+- Reboot the system to changes take effect: `sudo reboot`
+- create admin user
+ 
+       useradd jude
+       passwd jude
+       usermod -aG sudo/wheel jude
+
 ## Nginx Web Server
-https://www.digitalocean.com/community/tutorials/how-to-install-nginx-on-ubuntu-22-04
+- create a hole in the firewall (fw01) so my jump box can connect to the internet:
+
+       set firewall name DMZ-to-WAN rule 99 action accept
+       set firewall name DMZ-to-WAN rule 99 source address 172.16.50.4
 
 -install nginx:
 
