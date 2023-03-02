@@ -19,6 +19,19 @@
 - dhcp01 should serve a pool of dhcp addresses to the LAN from .100 to .150.
 - WKS1 should use dhcp addressing
 
+# Hints
+- You do not need to work serially through this assessment, it is the end result that matters. If you are waiting for a reboot on traveler, then start configuring your other servers.
+- **Get all communications working BEFORE creating zones and locking down the firewalls.  It's terribly difficult to debug both services and network firewalls at the same time.**
+- Make sure to link your firewalls to the appropriate From and To zones.
+- Make sure you have the correct netmask on all Linux systems.
+- --permanent flag on centos firewall configurations, reload after change.
+- Restart any service if you touch a configuration file (network, nginx, rsyslog, etc…).
+- Make sure you include the appropriate vsphere label on all deliverables where your name is not obvious in the console.
+- Check every VM's network settings to make sure they are on the correct segment.
+- Don't forget to look at /var/log/messages to debug firewall issues.
+- Do not try to use the default gateway address 10.0.17.2 as your WAN interface IP address as this will cause problems for other students and might be embarrassing.
+
+
 # IP TABLE
 
 | Machine | Interface | IP |
@@ -61,7 +74,7 @@
        set service dns forwarding system
        set service ssh listen-address '172.16.150.2'
 
-## Zone
+## Zone make sure everything can communicate before preceding 
 
        set zone-policy zone DMZ from LAN firewall name 'LAN-to-DMZ'
        set zone-policy zone DMZ from WAN firewall name 'WAN-to-DMZ'
@@ -176,7 +189,7 @@ WAN-to-DMZ
        passwd jude
        usermod -aG sudo/wheel jude
 
-## Nginx Web Server
+## Nginx Web Server https://github.com/jude-lindale/SEC-350-01/tree/main/assessment_config_files/nginx
 - create a hole in the firewall (fw01) so my jump box can connect to the internet:
 
        set firewall name DMZ-to-WAN rule 999 action accept
@@ -234,7 +247,7 @@ WAN-to-DMZ
 - Access webserver from mgmt01 
 - Type in browser: 172.16.50.3
 
-## Ubuntu DHCP Server
+## Ubuntu DHCP Server https://github.com/jude-lindale/SEC-350-01/tree/main/assessment_config_files/dhcp 
 https://ubuntu.com/server/docs/network-dhcp
        
 - install dhcp
