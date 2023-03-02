@@ -94,7 +94,7 @@ DMZ-to-WAN
        set firewall name DMZ-to-WAN rule 1 action 'accept'
        set firewall name DMZ-to-WAN rule 1 state established 'enable'
        set firewall name DMZ-to-WAN rule 999 action 'accept'
-       set firewall name DMZ-to-WAN rule 999 source address '172.16.50.4'
+       set firewall name DMZ-to-WAN rule 999 source address '172.16.50.3'
 
 LAN-to-DMZ
 
@@ -179,8 +179,8 @@ WAN-to-DMZ
 ## Nginx Web Server
 - create a hole in the firewall (fw01) so my jump box can connect to the internet:
 
-       set firewall name DMZ-to-WAN rule 99 action accept
-       set firewall name DMZ-to-WAN rule 99 source address 172.16.50.4
+       set firewall name DMZ-to-WAN rule 999 action accept
+       set firewall name DMZ-to-WAN rule 999 source address 172.16.50.3
 
 - configure networking `sudo nano /etc/netplan/00-installer-config.yaml`
 
@@ -218,7 +218,7 @@ WAN-to-DMZ
                listen [::]:80 default_server;
                root /var/www/tutorial;
                index index.nginx-debian.hmtl;
-               server_name 172.16.50.4;
+               server_name 172.16.50.3;
                location / {
                try_files $uri $uri/ =404;
                }
@@ -233,11 +233,11 @@ WAN-to-DMZ
 - Allow internal connection through firewall (fw-mgmt)
 - Allow port 80 from LAN to DMZ
   
-       set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.4
+       set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
        commit
 
 - Access webserver from mgmt01 
-- Type in browser: 172.16.50.4
+- Type in browser: 172.16.50.3
 
 ## Ubuntu DHCP Server
 https://ubuntu.com/server/docs/network-dhcp
