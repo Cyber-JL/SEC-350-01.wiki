@@ -19,6 +19,17 @@
 - dhcp01 should serve a pool of dhcp addresses to the LAN from .100 to .150.
 - WKS1 should use dhcp addressing
 
+# IP TABLE
+
+| Machine | Interface | IP |
+| ----------- | ----------- | ----------- |
+| edge01      | WAN/24      | 10.0.17.119  |
+|             | DMZ/29      | 172.16.50.2  |
+|             | LAN/24      | 172.16.150.2 |
+| nginx       | DMZ/29      | 172.16.50.3  |
+| traveler    | WAN/24      | 10.0.17.19   |
+| wsk01/dhcp  | LAN/24      | 172.16.150.50|
+
 # First
 - Type the hostnamectl command : `sudo hostnamectl set-hostname newNameHere`
 - Delete the old name and setup new name.
@@ -35,16 +46,16 @@
 - create a hole in the firewall (fw01) so my jump box can connect to the internet:
 
        set firewall name DMZ-to-WAN rule 99 action accept
-       set firewall name DMZ-to-WAN rule 99 source address 172.16.50.4
+       set firewall name DMZ-to-WAN rule 99 source address 172.16.50.3
 
 -install nginx:
 
         sudo apt update
-        sudo apt install nginx
+        sudo apt install nginx -y 
 
 - config  html file
 
-        nano /var/www/html/index.html
+        nano /var/www/html/index.nginx-debian.html
 
        <html>
            <head>
@@ -55,34 +66,125 @@
            </body>
        </html>
 
+- Start Nginx:
+
+      systemctl enable nginx
+      systemctl start nginx
+- Allow internal connection through firewall (fw-mgmt)
+- Allow port 80 from LAN to DMZ
+  
+       set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
+       commit
+
+- Access webserver from mgmt01 
+- Type in browser: 172.16.50.3
 
 ## Ubuntu DHCP Server
 https://ubuntu.com/server/docs/network-dhcp
        
 - install dhcp
+       sudo apt update
+       sudo apt install isc-dhcp-server -y 
 
-       sudo apt install isc-dhcp-server
-
-- config dhcp at `/etc/dhcp/dhcp.conf`
-
-# minimal sample /etc/dhcp/dhcpd.conf
-
-       default-lease-time 600;
-       max-lease-time 7200;
-    
-       subnet 192.168.1.0 netmask 255.255.255.0 {
-        range 192.168.1.150 192.168.1.200;
-        option routers 192.168.1.254;
-        option domain-name-servers 192.168.1.1, 192.168.1.2;
-        option domain-name "mydomain.example";
-       }
-
-- may need to edit `/etc/default/isc-dhcp-server`
+- config dhcp at `/etc/default/isc-dhcp-server`
 
        INTERFACESv4="eth4"
 
-- then run:
+- enable dhcp
 
-       sudo systemctl restart isc-dhcp-server.service
+       sudo systemctl enable isc-dhcp-server
+
+- edit the dhcp service `sudo nano /etc/dhcp/dhcpd.conf`
+- Comment out the domain-name options:
+
+# option domain-name "example.org";
+# option domain-name-servers ns1.example.org ns2.example.org;
+
+- uncomment
+
+authoritative;
+
+- Uncomment and add a DHCP pool
+
+       subnet 172.16.150.0 netmask 255.255.255.0 {
+         range 172.16.150.100 172.16.150.150;
+         option routers 172.16.150.2
+         option domain-name-servers 172.16.150.2;
+         }
+
+- Move the DHCP server to LAN interface and Change netplan file: (/etc/netplan/00-installer-config.yaml)
+
+         network:
+           version: 2
+           ethernets:
+             ens160:
+               addresses:
+                 - 172.16.150.50/24
+               nameservers:
+                 addresses: [172.16.150.2]
+               routes:
+                 - to: default
+                   via: 172.16.150.2
+
+- Start the DHCP server 
+
+       sudo systemctl start isc-dhcp-server
 
 ## Traveler is a Windows System
+### Passwordless SSH (Windows to Linux)
+
+- Create passwordless user on both machines
+
+ Linux
+
+        sudo useradd -mk /etc/skel -s /bin/bash -d /home/jude-ssh jude-ssh
+        Sudo -i
+        Cd /home/jude-ssh
+        Mkdir .ssh
+
+Windows
+
+        $User = Read-Host "Enter username for passwordless local account"
+        New-LocalUser -Name $User -NoPassword
+        Set-Localuser -Name $User -PasswordNeverExpires:$true
+
+NOTE: To switch to passwordless user: `sudo -u sshtest -i`
+
+- Install OpenSSH server/OpenSSH client
+
+Ubuntu
+
+       sudo apt install openssh-server
+       sudo systemctl enable sshd
+
+Windows
+
+       Set-ExecutionPolicy -ExecutionPolicy Unrestricted -Scope CurrentUser
+       Add-WindowsCapability -Online -Name OpenSSH.Client*
+       Add-WindowsCapability -Online -Name OpenSSH.Server*~~~~0.0.1.0
+       Set-Service -Name ssh-agent -StartupType Automatic
+       Set-Service -Name sshd -StartupType Automatic
+       New-NetFirewallRule -DisplayName 'Open22' -LocalPort 22 -Action Allow -Profile 'Public' -Protocol TCP -Direction Inbound
+
+- As jude-ssh on windows
+
+       ssh-keygen
+
+-Add a passphrase to the key
+
+- Public key needs to be copied to remote device `ssh-copy-id -i ~/.ssh/mykey user@host`
+- If above does not work manually copy/paste `scp /home/sshtest/.ssh/id_rsa.pub jude@172.16.150.100:C:\Users\jude\authorized_key`s
+
+- Move the file to ~/.ssh/authorized_keys file
+
+Windows
+
+       C:\ProgramData\ssh\sshd_config 
+
+Ubuntu
+
+       /etc/ssh/sshd_config
+
+- Uncomment the line so it reads `PubkeyAuthentication yes`
+
+- As jude-ssh `ssh -i .ssh/id_rsa jude-ssh@172.16.150.100`
