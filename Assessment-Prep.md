@@ -202,21 +202,35 @@ WAN-to-DMZ
         </body>
         </html>
 
+- edit Nginx config
 
+        sudo nano /etc/nginx/sites-enabled/default
+
+        server {
+               listen 80 default_server;
+               listen [::]:80 default_server;
+               root /var/www/tutorial;
+               index index.nginx-debian.hmtl;
+               server_name 172.16.50.4;
+               location / {
+               try_files $uri $uri/ =404;
+               }
+        }
 
 
 - Start Nginx:
 
       systemctl enable nginx
       systemctl start nginx
+
 - Allow internal connection through firewall (fw-mgmt)
 - Allow port 80 from LAN to DMZ
   
-       set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.3
+       set firewall name LAN-to-DMZ rule 10 destination address 172.16.50.4
        commit
 
 - Access webserver from mgmt01 
-- Type in browser: 172.16.50.3
+- Type in browser: 172.16.50.4
 
 ## Ubuntu DHCP Server
 https://ubuntu.com/server/docs/network-dhcp
