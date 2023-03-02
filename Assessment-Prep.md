@@ -190,8 +190,20 @@ WAN-to-DMZ
 - config  html file
 
         nano /var/www/html/index.nginx-debian.html
+                                                                       
+        <!DOCTYPE html>
+        <html>
+        <head>
+                <title> Hello, welcome to judes page</title>
+        </head>
+        <body>
+                <h1>Welcome to Judes page!</h1>
+                <p>We have been expecting you.</p>
+        </body>
+        </html>
 
-![image](https://user-images.githubusercontent.com/70959569/222517541-3d1d84f5-e3d5-4978-a348-4af46e5f5c6d.png)
+
+
 
 - Start Nginx:
 
