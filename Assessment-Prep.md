@@ -184,11 +184,6 @@ WAN-to-DMZ
 
 - configure networking `sudo nano /etc/netplan/00-installer-config.yaml`
 
-       network:
-         ethernet:
-           ens160:
-
-
 -install nginx: 
 
         sudo apt update
@@ -257,12 +252,12 @@ https://ubuntu.com/server/docs/network-dhcp
 - edit the dhcp service `sudo nano /etc/dhcp/dhcpd.conf`
 - Comment out the domain-name options:
 
-# option domain-name "example.org";
-# option domain-name-servers ns1.example.org ns2.example.org;
+       # option domain-name "example.org";
+       # option domain-name-servers ns1.example.org ns2.example.org;
 
 - uncomment
 
-authoritative;
+       authoritative;
 
 - Uncomment and add a DHCP pool
 
