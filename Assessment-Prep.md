@@ -182,7 +182,14 @@ WAN-to-DMZ
        set firewall name DMZ-to-WAN rule 99 action accept
        set firewall name DMZ-to-WAN rule 99 source address 172.16.50.4
 
--install nginx:
+- configure networking `sudo nano /etc/netplan/00-installer-config.yaml`
+
+       network:
+         ethernet:
+           ens160:
+
+
+-install nginx: 
 
         sudo apt update
         sudo apt install nginx -y 
