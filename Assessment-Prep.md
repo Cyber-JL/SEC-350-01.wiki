@@ -180,7 +180,7 @@ WAN-to-DMZ
 - create a hole in the firewall (fw01) so my jump box can connect to the internet:
 
        set firewall name DMZ-to-WAN rule 99 action accept
-       set firewall name DMZ-to-WAN rule 99 source address 172.16.50.3
+       set firewall name DMZ-to-WAN rule 99 source address 172.16.50.4
 
 -install nginx:
 
@@ -191,14 +191,7 @@ WAN-to-DMZ
 
         nano /var/www/html/index.nginx-debian.html
 
-       <html>
-           <head>
-               <title>Welcome to your_domain!</title>
-           </head>
-           <body>
-               <h1>Success!  The your_domain server block is working!</h1>
-           </body>
-       </html>
+![image](https://user-images.githubusercontent.com/70959569/222517541-3d1d84f5-e3d5-4978-a348-4af46e5f5c6d.png)
 
 - Start Nginx:
 
