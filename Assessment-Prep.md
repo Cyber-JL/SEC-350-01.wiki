@@ -356,3 +356,14 @@ Ubuntu
 - Uncomment the line so it reads `PubkeyAuthentication yes`
 
 - As jude-ssh `ssh -i .ssh/id_rsa jude-ssh@172.16.150.100`
+
+- NOTE: if not working try commands below:
+
+       chown -R $USERNAME:$USERNAME /home/$USERNAME/.ssh
+       chmod 700 /home/$USERNAME/.ssh
+       chmod 600 /home/$USERNAME/.ssh/authorized_keys
+
+- ssh will work but will still ask for the passphrase for the key. Type the following (on linux)
+
+       eval $(ssh-agent)
+       ssh-add ~/.ssh/id_rsa
