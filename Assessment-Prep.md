@@ -316,7 +316,7 @@ Windows
         New-LocalUser -Name $User -NoPassword
         Set-Localuser -Name $User -PasswordNeverExpires:$true
 
-NOTE: To switch to passwordless user: `sudo -u sshtest -i`
+NOTE: To switch to passwordless user: `sudo -u jude-ssh -i`
 
 - Install OpenSSH server/OpenSSH client
 
