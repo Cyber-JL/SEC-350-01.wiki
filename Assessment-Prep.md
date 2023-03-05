@@ -40,10 +40,18 @@
 | 10.0.17.119 | 172.16.50.2  | 172.16.150.2  | 172.16.50.3 | 172.16.50.5 | 172.16.50.4 | 10.0.17.19 | 172.16.150.50 | 172.16.150.3 | 172.16.200.2 |172.16.150.10 | 172.16.200.10 | 172.16.200.11 | 172.16.200.12 | 
 
 # FIREWALL
-## System
+## SSH, Hostname, Route, and Server name
 
-       set system host-name 'fw1-jude'
+       set system host-name 'edge01-jude'
        set system name-server '10.0.17.2'
+       set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
+       set service ssh listen-address '0.0.0.0'
+
+       set system login user vyos authentication plaintext-password <Password>
+
+       # Leave out this line till the end...
+       del service ssh listen-address '0.0.0.0'
+       set service ssh listen-address '172.16.150.2'
 
 ## Interfaces
 
@@ -56,7 +64,7 @@
        set interfaces ethernet eth2 address '172.16.150.2/24'
        set interfaces ethernet eth2 description 'JUDE-LAN'
 
-## Zone make sure everything can communicate before preceding 
+## Zone 
 
        set zone-policy zone DMZ from LAN firewall name 'LAN-to-DMZ'
        set zone-policy zone DMZ from WAN firewall name 'WAN-to-DMZ'
@@ -70,22 +78,54 @@
        set zone-policy zone WAN from LAN firewall name 'LAN-to-WAN'
        set zone-policy zone WAN interface 'eth0'
 
-## Protocol
+## RIP
 
        set protocols rip interface eth2
        set protocols rip network '172.16.50.0/29'
        set protocols static route 0.0.0.0/0 next-hop 10.0.17.2
 
-## Service
-
+## DNS
        set service dns forwarding allow-from '172.16.50.0/29'
        set service dns forwarding allow-from '172.16.150.0/24'
        set service dns forwarding allow-from '172.16.200.0/28'
        set service dns forwarding listen-address '172.16.50.2'
        set service dns forwarding listen-address '172.16.150.2'
        set service dns forwarding system
-       set service ssh listen-address '172.16.150.2'
 
+### NAT source
+
+       set nat source rule 10 description 'NAT FROM DMZ to WAM'
+       set nat source rule 10 outbound-interface 'eth0'
+       set nat source rule 10 source address '172.16.50.0/29'
+       set nat source rule 10 translation address 'masquerade'
+
+       set nat source rule 20 description 'NAT FROM LAN to WAN'
+       set nat source rule 20 outbound-interface 'eth0'
+       set nat source rule 20 source address '172.16.150.0/24'
+       set nat source rule 20 translation address 'masquerade'
+
+       set nat source rule 30 description 'NAT FROM MGMT to WAN'
+       set nat source rule 30 outbound-interface 'eth0'
+       set nat source rule 30 source address '172.16.200.0/28'
+       set nat source rule 30 translation address 'masquerade'
+
+### NAT destination
+
+       set nat destination rule 10 description 'WAN HTTP to NGINX'
+       set nat destination rule 10 destination port '80'
+       set nat destination rule 10 inbound-interface 'eth0'
+       set nat destination rule 10 protocol 'tcp'
+       set nat destination rule 10 translation address '172.16.50.3'
+       set nat destination rule 10 translation port '80'
+
+       set nat destination rule 20 description 'WAN to JUMP'
+       set nat destination rule 20 destination port '22'
+       set nat destination rule 20 inbound-interface 'eth0'
+       set nat destination rule 20 protocol 'tcp'
+       set nat destination rule 20 translation address '172.16.50.4'
+       set nat destination rule 20 translation port '22'
+
+       
 ## Firewall
 
 ### DMZ-to-LAN
@@ -93,8 +133,10 @@
        set firewall name DMZ-to-LAN  
        set firewall name DMZ-to-LAN default-action 'drop'
        set firewall name DMZ-to-LAN enable-default-log
+
        set firewall name DMZ-to-LAN rule 1 action 'accept'
        set firewall name DMZ-to-LAN rule 1 state established 'enable'
+
        set firewall name DMZ-to-LAN rule 10 action 'accept'
        set firewall name DMZ-to-LAN rule 10 description 'wazuh agent communications with wazuh server'
        set firewall name DMZ-to-LAN rule 10 destination address '172.16.200.10'
@@ -106,8 +148,11 @@
        set firewall name DMZ-to-WAN
        set firewall name DMZ-to-WAN default-action 'drop'
        set firewall name DMZ-to-WAN enable-default-log
+
        set firewall name DMZ-to-WAN rule 1 action 'accept'
        set firewall name DMZ-to-WAN rule 1 state established 'enable'
+
+       # Only use line below if NGINX needs network
        set firewall name DMZ-to-WAN rule 999 action 'accept'
        set firewall name DMZ-to-WAN rule 999 source address '172.16.50.3'
 
@@ -116,16 +161,18 @@
        set firewall name LAN-to-DMZ
        set firewall name LAN-to-DMZ default-action 'drop'
        set firewall name LAN-to-DMZ enable-default-log
+
        set firewall name LAN-to-DMZ rule 1 action 'accept'
        set firewall name LAN-to-DMZ rule 1 state established 'enable'
+
        set firewall name LAN-to-DMZ rule 10 action 'accept'
-       set firewall name LAN-to-DMZ rule 10 description "allow from web01 / nginx"
+       set firewall name LAN-to-DMZ rule 10 description "Allow HTTP from LAN to NGINX"
        set firewall name LAN-to-DMZ rule 10 destination address '172.16.50.3'
        set firewall name LAN-to-DMZ rule 10 destination port '80'
        set firewall name LAN-to-DMZ rule 10 protocol 'tcp'
 
        set firewall name LAN-to-DMZ rule 20 action 'accept'
-       set firewall name LAN-to-DMZ rule 20 description "allow from mgmt"
+       set firewall name LAN-to-DMZ rule 20 description "ssh from mgmt01 to DMZ"
        set firewall name LAN-to-DMZ rule 20 destination address '172.16.50.0/29'
        set firewall name LAN-to-DMZ rule 20 destination port '22'
        set firewall name LAN-to-DMZ rule 20 protocol 'tcp'
@@ -136,6 +183,7 @@
        set firewall name LAN-to-WAN
        set firewall name LAN-to-WAN default-action 'drop'
        set firewall name LAN-to-WAN enable-default-log
+
        set firewall name LAN-to-WAN rule 1 action 'accept'
 
 ### WAN-to-DMZ 
@@ -143,6 +191,7 @@
        set firewall name WAN-to-DMZ
        set firewall name WAN-to-DMZ default-action 'drop'
        set firewall name WAN-to-DMZ enable-default-log
+
        set firewall name WAN-to-DMZ rule 1 action 'accept'
        set firewall name WAN-to-DMZ rule 1 state established 'enable'
 
@@ -153,7 +202,7 @@
        set firewall name WAN-to-DMZ rule 10 protocol 'tcp'
 
        set firewall name WAN-to-DMZ rule 20 action 'accept'
-       set firewall name WAN-to-DMZ rule 20 description 'allow ssh'
+       set firewall name WAN-to-DMZ rule 20 description 'Allow SSH from WAN to DMZ'
        set firewall name WAN-to-DMZ rule 20 destination address '172.16.50.4'
        set firewall name WAN-to-DMZ rule 20 destination port '22'
        set firewall name WAN-to-DMZ rule 20 protocol 'tcp'
@@ -162,39 +211,9 @@
 
        set firewall name WAN-to-LAN default-action 'drop'
        set firewall name WAN-to-LAN enable-default-log
+
        set firewall name WAN-to-LAN rule 1 action 'accept'
-       set firewall name WAN-to-LAN rule 1 state established 'enable'  # may not need
-
-### NAT destination
-
-       set nat destination rule 10 description 'HTTP->WEB01'
-       set nat destination rule 10 destination port '80'
-       set nat destination rule 10 inbound-interface 'eth0'
-       set nat destination rule 10 protocol 'tcp'
-       set nat destination rule 10 translation address '172.16.50.3'
-       set nat destination rule 10 translation port '80'
-
-       set nat destination rule 20 description 'ssh->jump'
-       set nat destination rule 20 destination port '22'
-       set nat destination rule 20 inbound-interface 'eth0'
-       set nat destination rule 20 protocol 'tcp'
-       set nat destination rule 20 translation address '172.16.50.4'
-       set nat destination rule 20 translation port '22'
-
-### NAT source
-
-       set nat source rule 10 description 'NAT FROM DMZ to WAM'
-       set nat source rule 10 outbound-interface 'eth0'
-       set nat source rule 10 source address '172.16.50.0/29'
-       set nat source rule 10 translation address 'masquerade'
-
-       set nat source rule 20 outbound-interface 'eth0'
-       set nat source rule 20 source address '172.16.150.0/24'
-       set nat source rule 20 translation address 'masquerade'
-       set nat source rule 30 description 'NAT FROM MGMT to WAN'
-       set nat source rule 30 outbound-interface 'eth0'
-       set nat source rule 30 source address '172.16.200.0/28'
-       set nat source rule 30 translation address 'masquerade'
+       set firewall name WAN-to-LAN rule 1 state established 'enable'
 
 
 # Nginx Web Server https://github.com/jude-lindale/SEC-350-01/tree/main/assessment_config_files/nginx
@@ -202,9 +221,9 @@
 - Change the IP config in `sudo vim /etc/netplan/00-installer-config.yaml
 
 Click here to see config file [00-installer-config.yaml](https://github.com/jude-lindale/SEC-350-01/blob/main/assessment_config_files/nginx/00-installer-config.yaml)
-
+- try netplan `sudo netplan try`
 - apply netplan `sudo netplan apply`
-- change hostname `sudo nano /etc/hosts`
+- `sudo hostnamectl set-hostname nginx-jude`
 - create user `adduser jude`
 - give user sudo `usermod -aG sudo jude`
 
@@ -231,11 +250,22 @@ Click here to see config file [00-installer-config.yaml](https://github.com/jude
 - edit Nginx config (may not need) `sudo nano /etc/nginx/sites-enabled/default`
 - file can be found here [default](https://github.com/jude-lindale/SEC-350-01/blob/main/assessment_config_files/nginx/default)
 
+## Wazuh Agent
+- MGMT
+       scp wazuh-agent-4.3.10.deb jude@172.16.50.3:
+
+- On NGINX
+
+       sudo WAZUH_MAsudo WAZUH_MANAGER='172.16.200.10' WAZUH_AGENT_GROUP='linux' dpkg -i ./wazuh-agent-4.3.10.deb
+       sudo systemctl daemon-reload
+       sudo systemctl enable wazuh-agent
+       sudo systemctl start wazuh-agent
+
 # Ubuntu DHCP Server https://github.com/jude-lindale/SEC-350-01/tree/main/assessment_config_files/dhcp 
 https://ubuntu.com/server/docs/network-dhcp
-
+- try netplan `sudo netplan try`
 - apply netplan `sudo netplan apply`
-- change hostname `sudo nano /etc/hosts`
+- `sudo hostnamectl set-hostname dhcp-jude`
 - create user `adduser jude`
 - give user sudo `usermod -aG sudo jude`
        
@@ -243,62 +273,79 @@ https://ubuntu.com/server/docs/network-dhcp
        sudo apt update
        sudo apt install isc-dhcp-server -y 
 
-- config dhcp at `/etc/default/isc-dhcp-server`
+      cp /etc/dhcp/dhcpd.conf /etc/dhcp/dhcpd.conf.backup
 
-       INTERFACESv4="eth4"
+      FILE="/etc/dhcp/dhcpd.conf"
+      /bin/cat << EOM >$FILE
+      subnet 172.16.150.0 netmask 255.255.255.0 {
+          option routers 172.16.150.2;
+          option subnet-mask 255.255.255.0;
+          option domain-name-servers 172.16.150.2;
+          range 172.16.150.100 172.16.150.150;
+          default-lease-time 3600;
+          max-lease-time 14400;
+      }
+      EOM
 
-- enable dhcp
+      systemctl enable dhcpd
+      systemctl start dhcpd
+      systemctl status dhcpd
 
-       sudo systemctl enable isc-dhcp-server
+- Wazuh Agent Setup
 
-- edit the dhcp service `sudo nano /etc/dhcp/dhcpd.conf`
-- Comment out the domain-name options:
+MGMT
 
-       # option domain-name "example.org";
-       # option domain-name-servers ns1.example.org ns2.example.org;
+       scp wazuh-agent-4.3.10.deb jude@172.16.150.5:
 
-- uncomment
+On NGINX
 
-       authoritative;
-
-- Uncomment and add a DHCP pool
-
-       subnet 172.16.150.0 netmask 255.255.255.0 {
-         range 172.16.150.100 172.16.150.150;
-         option routers 172.16.150.2
-         option domain-name-servers 172.16.150.2;
-         }
-
-- Move the DHCP server to LAN interface and Change netplan file: (/etc/netplan/00-installer-config.yaml)
-- config can be found here [00-installer-config.yaml](https://github.com/jude-lindale/SEC-350-01/blob/main/assessment_config_files/dhcp/00-installer-config.yaml)
-
-
-- Start the DHCP server 
-
-       sudo systemctl start isc-dhcp-server
+       sudo WAZUH_MAsudo WAZUH_MANAGER='172.16.200.10' WAZUH_AGENT_GROUP='linux' dpkg -i ./wazuh-agent-4.3.10.deb
+       sudo systemctl daemon-reload
+       sudo systemctl enable wazuh-agent
+       sudo systemctl start wazuh-agent
 
 ## SSH Keypairs Windows -> Linux
 ### On Windows
-- Download PuTTY / PuTTYgen
-- SSH normally to verify connectivity
-- Go to PuTTYgen, and click Generate. Drag your mouse around.
-- Create a new file on your Desktop. I called mine "Keys".
-- Export your Public and Private Keys (and make sure to add a passphrase).
+- User Config/Hostname:
 
-### On Linux
-- In your Linux Box, run these commands. If ~/.ssh doesn't exist already: `sudo mkdir ~/.ssh`
+      $Password = Read-Host -AsSecureString
+      New-LocalUser "jude" -Password $Password -FullName "jude" -Description "Hello me"
+      Add-LocalGroupMember -Group "Administrators" -Member "jude"
 
-       sudo chmod 700 ~/.ssh
-       sudo vim ~/.ssh/authorized_keys
+      Rename-Computer -NewName "traveler-jude" -Restart
 
-- Paste the key in from the top of the PuTTYgen window to the authorized_keys file
+- Network Config:
+   - IPAddress 10.0.17.19 
+   - Subnetmask: 255.255.255.0
+   - DefaultGateway 10.0.17.2
+   - DNS server: 10.0.17.2
 
-       sudo chown user:user ~/.ssh -R
-       sudo chmod 600 ~/.ssh/authorized_keys
-       sudo service sshd restart
+Powershell as Admin 
 
-### Back To Windows
-- In PuTTY, go to SSH -> Auth -> Credentials, and add the Private Key.
-- SSH should work now!
+      #Install OpenSSH , does not install if "ssh" folder exists
+      if (!(Test-Path "C:\ProgramData\ssh\ssh_host_rsa_key")) {
+      Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+      }
+
+      # Start now and on startup
+      Start-Service sshd
+      Set-Service -Name sshd -StartupType Automatic
+
+powershell as User
+
+      # Generate Keys
+      ssh-keygen.exe -f .\ssh-keys 
+
+### On MGMT
+
+       sftp $jude@$10.0.17.19:ssh-keys.pub
+       scp ssh-keys.pub jude@$172.16.50.4:travel.pub
+
+       ssh jude@$172.16.50.4
+
+### On Jump
+
+       sudo -i
+       cat /home/jude/travel.pub >> /home/jude-jump/.ssh/authorized_keys
 
 
