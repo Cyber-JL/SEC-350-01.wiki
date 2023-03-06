@@ -41,6 +41,19 @@
 
 ![2023-03-06 09_37_22-Assessment Prep - Google Slides](https://user-images.githubusercontent.com/70959569/223141371-bc61d4b7-8d64-4942-9f84-abf7c6507949.png)
 
+## Default Passwords
+
+| All CentOS / Rocky VMs | root | Ch@mpl@1n!22 | 
+| -- | -- | -- |
+| All CentOS / Rocky VMs | champuser | Ch@mpl@1n!22 |
+| xubuntu VMs | champuser | Ch@mpl@1n!22 |
+| Ubuntu Servers | champuser | Ch@mpl@1n!22 |
+| pfsense | admin | pfsense |
+| Windows 10 | champuser | Ch@mpl@1n!22 |
+| Server 2019 | Administrator | no password | 
+| vyos | vyos | Ch@mpl@1n!22| 
+| Kali Linux | champuser | Ch@mpl@1n!22| 
+
 # FIREWALL
 ## SSH, Hostname, Route, and Server name
 
