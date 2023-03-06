@@ -285,7 +285,7 @@ https://ubuntu.com/server/docs/network-dhcp
           default-lease-time 3600;
           max-lease-time 14400;
       }
-      EOM
+ 
 
       systemctl enable dhcpd
       systemctl start dhcpd
