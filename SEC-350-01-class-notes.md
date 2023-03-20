@@ -255,6 +255,73 @@ The Jump Box is:
 - Jump User is unprivileged
 - Restricted in its ability to communicate to the necessary requirements
 
+# Week 8 Virtual Private Networks
+## VPN
+- extend your intranet across the internet
+- can encapsulate the entire packet, or just the data/payload
+- uses
+   - corporate email
+   - authentication
+   - web
+   - distributed file systems and shares
+   - network resources
+## Use Cases
+- Site-to-Site
+- Host-to-Host
+- Remote Access - Road Warrior
+## Site-to-Site
+- A geographically separate organization
+- Establish a long-term connection that makes site-to-site connectivity transparent to end users
+   - When user in Burlington accesses the Montreal Web Server, it is done seamlessly, securely, and transparently, even if running over http
+   - Encryption occurs between two configured gateways, and clients act normally.
+
+![image](https://user-images.githubusercontent.com/70959569/226365595-40c8d6b9-c751-4bd8-aa7b-b38882d6b854.png)
+## Road Warrior
+- Remote Access, Road Warrior Use Case
+   - Teleworker who wants to access Exchange email just as if they were internally connected
+   - Access a Terminal Services Session in order to use virtual Corporate Desktop
+   - Remote SysAdmin who needs to access Network Management Resources securely
+   - User is somewhat aware of the encryption.  It is not transparent, as they need to turn on the VPN connection.
+## VPN Types
+- IPSEC based VPNs
+   - Out of the Box for Windows , OSX, CISCO, vyOS
+- SSL Based VPNs
+   - OpenVPN, etc…
+   - Interesting example of tunnelling a lower level protocol over a higher level protocol
+   - Becoming very popular do with mobility of workforce
+## TCP/IP Security
+How can we protect data and/or packets?
+- TLS/SSL
+   - Transport Layer Security (TLS)/Secure Sockets Layer (SSL)
+   - Layer 5+ protection (session layer)
+   - Widely used to protect the data portion of TCP/IP communications
+   - Protects against eavesdropping (confidentiality) and data payload tampering (integrity).
+   - Offers certificate-based protection against spoofing (authentication)
+- IPSEC
+   - Internet Protocol Security
+   - Layer 3 (network layer) protection
+   - Widely used to secure communications on Virtual Private Networks (VPN)
+   - Can protect against eavesdropping, tampering, and spoofing
+## IPSEC
+- IP SECurity
+   - Operates at Layer 3 (network Layer)
+- Authenticates and/or encrypts each IP Packet
+- Security Architecture
+   - Encapsulating Security Protocol (ESP)
+      - Provides C+I+A and Authentication of the entire IP Packet
+   - Authentication Header (AH)
+      - Provides Integrity and Authentication … Not Payload Encryption
+- Extraordinarily complicated protocol suite
+- High-level Security 
+
+![image](https://user-images.githubusercontent.com/70959569/226367319-46446947-3639-4be1-8866-179d37689301.png)
+
+## Host-to-Host
+- Dedicated connection between two hosts can be established using the same technology
+   - Not a common use case but can be done, particularly if you have a service (consider syslog or MySQL transactions) you wish to secure between say an app server and remote database or log server and crypto is not baked in to those protocols.
+
+
+
 
 
 
