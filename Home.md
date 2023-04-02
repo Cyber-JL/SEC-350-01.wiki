@@ -4,6 +4,7 @@
 ### [time settings for various operating system logs](https://github.com/jude-lindale/SEC-350-01-Enterprise-and-Network-Security-Controls/wiki/time-settings-for-various-operating-system-logs)
 ### [[Assessment Prep]]
 ### [[Project 1 - Applied Research Project - osquery]]
+### [[Project 2 - Applied Research Project Remote Access]]
 
 ***
 ## Lab Notes
