@@ -120,6 +120,9 @@ Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 
 ***
 # Sources:
+- https://docs.vyos.io/en/equuleus/configuration/interfaces/wireguard.html#site-to-site-vpn
+- https://docs.vyos.io/en/equuleus/configuration/interfaces/wireguard.html#keypairs
+- https://docs.vyos.io/en/equuleus/configuration/interfaces/wireguard.html#interface-configuration
 - https://docs.vyos.io/en/equuleus/configuration/interfaces/wireguard.html#firewall-exceptions
 - https://www.procustodibus.com/blog/2022/09/wireguard-port-forward-from-internet/
 - https://www.procustodibus.com/blog/2021/04/wireguard-point-to-site-port-forwarding/
