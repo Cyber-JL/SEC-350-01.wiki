@@ -7,7 +7,7 @@
 - The first thing that needs to take place is making sure the RDP is enabled using PowerShell using the following command in administrative Powershell:
 
        Set-ItemProperty -Path 'HKLM:\System\CurrentControlSet\Control\Terminal Server' -name "fDenyTSConnections" -value 0
-Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
+       Enable-NetFirewallRule -DisplayGroup "Remote Desktop"
 
 ## Firewall Setup
 - Next is to make sure that the firewall is configured so that an RDP session is allowed and that Jump can access the internet to download Wireguard.
