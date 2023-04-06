@@ -16,6 +16,7 @@
 ### [[Lab 4.1 Network Firewalls 1]]
 ### [[Lab 5.1 Wazuh WAF]]
 ### [[Lab 6.1 Port Forwarding and Jump Box]]
+### [[Lab 10.1 - Windows Logging]]
 
 ***
 ## Tool/Machiens Notes
