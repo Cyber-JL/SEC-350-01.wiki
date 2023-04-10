@@ -57,3 +57,7 @@ You may team with up to one other student on this project and it is expected tha
 - Rehearse and organize. 
 - Record at High resolution
 - If teamed up, make sure both team members have a voice
+
+## Agents
+- deploy yara rule integration onto wazuh agents
+https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html 
