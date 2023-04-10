@@ -9,6 +9,8 @@ Investigate a threat actor's TTPs.  For instance, Vice Society uses powershell l
 
 You may team with up to one other student on this project and it is expected that project teams will work independently of one another.  A natural division of labor would be for one student to model attacker behavior and the other to develop the means to detect it.
 
+![image](https://user-images.githubusercontent.com/70959569/230926961-cb9eccf3-b39a-401d-acea-cff316322fae.png)
+
 ## Threat Actor: APT43 
 - https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report 
 - https://attack.mitre.org/groups/G0094/ 
