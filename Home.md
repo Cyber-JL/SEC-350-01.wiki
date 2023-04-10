@@ -5,6 +5,7 @@
 ### [[Assessment Prep]]
 ### [[Project 1 - Applied Research Project - osquery]]
 ### [[Project 2 - Applied Research Project Remote Access]]
+### [[Project 3 - Threat Hunting]]
 
 ***
 ## Lab Notes
