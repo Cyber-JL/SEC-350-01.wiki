@@ -29,20 +29,12 @@ You may team with up to one other student on this project and it is expected tha
 
 ## Wazuh info source:
 - https://documentation.wazuh.com/current/user-manual/index.html 
-- https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html 
-- https://documentation.wazuh.com/current/proof-of-concept-guide/block-malicious-actor-ip-reputation.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/poc-file-integrity-monitoring.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/detect-brute-force-attack.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/monitoring-docker.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/detect-unauthorized-processes-netcat.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids-suricata.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/detect-web-attack-sql-injection.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/poc-detect-trojan.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/detect-remove-malware-virustotal.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/poc-vulnerability-detection.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/poc-detect-hidden-process.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/audit-commands-run-by-user.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/detect-web-attack-shellshock.html 
+- https://wazuh.com/blog/how-to-integrate-yara-with-wazuh/
+- https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/fim-yara.html
+- https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html
+- https://github.com/Yara-Rules/rules
+- https://github.com/Yara-Rules/rules/tree/master/exploit_kits
+- https://github.com/Yara-Rules/rules/tree/master/malware 
 
 - A note on grading, I drop the worst grade in labs and assignments and will drop the worst of the grades for Project 1 and 2.   This final project is not dropped, so please do apply yourselves.  You will need all three weeks to do it right.
 
