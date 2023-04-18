@@ -23,6 +23,8 @@ You may team with up to one other student on this project and it is expected tha
 - https://blog.talosintelligence.com/kimsuky-abuses-blogs-delivers-malware/
 - https://www.virusbulletin.com/virusbulletin/2020/03/vb2019-paper-kimsuky-group-tracking-king-spearphishing/
 - https://securelist.com/the-kimsuky-operation-a-north-korean-apt/57915/
+- https://www.kali.org/tools/mimikatz/
+- https://www.liquidweb.com/kb/how-to-install-and-use-mimikatz/
 
 ## Required Infrastructure: 
 - kali and use machines that are already in place
@@ -35,6 +37,25 @@ You may team with up to one other student on this project and it is expected tha
 - https://github.com/Yara-Rules/rules
 - https://github.com/Yara-Rules/rules/tree/master/exploit_kits
 - https://github.com/Yara-Rules/rules/tree/master/malware 
+- https://github.com/Yara-Rules/rules/blob/master/malware/MALW_BackdoorSSH.yar
+- https://github.com/Yara-Rules/rules/blob/master/malware/MALW_Lateral_Movement.yar
+- https://github.com/Yara-Rules/rules/blob/master/malware/RAT_Gh0st.yar
+- https://github.com/Yara-Rules/rules/blob/master/malware/MALW_Miscelanea.yar
+- https://github.com/Yara-Rules/rules/blob/master/malware/MALW_kirbi_mimikatz.yar
+- https://github.com/Neo23x0/yarGen
+
+## payloads
+- https://github.com/gentilkiwi/mimikatz/releases
+- https://github.com/AHXR/ghost
+- https://github.com/quasar/Quasar
+- https://github.com/nathanlopez/Stitch
+- https://github.com/GiacomoLaw/Keylogger
+- https://github.com/SaturnsVoid/GoBot2
+- https://github.com/alvin-tosh/Malware-Exhibit
+- https://github.com/vxunderground/MalwareSourceCode
+- https://github.com/m0nad/Diamorphine
+- https://github.com/UBoat-Botnet/UBoat
+- https://github.com/InQuest/malware-samples
 
 - A note on grading, I drop the worst grade in labs and assignments and will drop the worst of the grades for Project 1 and 2.   This final project is not dropped, so please do apply yourselves.  You will need all three weeks to do it right.
 
