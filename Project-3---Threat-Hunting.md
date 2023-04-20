@@ -57,6 +57,12 @@ You may team with up to one other student on this project and it is expected tha
 - https://github.com/UBoat-Botnet/UBoat
 - https://github.com/InQuest/malware-samples
 
+## DHCP server changes
+- https://ubuntu.com/server/docs/network-dhcp
+- https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
+- https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
+- https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
+
 - A note on grading, I drop the worst grade in labs and assignments and will drop the worst of the grades for Project 1 and 2.   This final project is not dropped, so please do apply yourselves.  You will need all three weeks to do it right.
 
 ## Deliverable 1 - A video demonstration where you 
