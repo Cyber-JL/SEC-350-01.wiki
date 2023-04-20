@@ -95,11 +95,15 @@ You may team with up to one other student on this project and it is expected tha
 - https://github.com/InQuest/malware-samples
 
 ## DHCP server changes
+- [https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
+- https://itsfoss.com/install-xfce-desktop-xubuntu/
+- https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/networking_guide/sec-configuring_a_multihomed_dhcp_server
+- https://ubuntu.com/server/docs/network-dhcp
+- https://help.ubuntu.com/community/isc-dhcp-server?_ga=2.44141857.406777474.1682005490-1166046634.1677778999
 - https://ubuntu.com/server/docs/network-dhcp
 - https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
 - https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
-- [https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
-- https://itsfoss.com/install-xfce-desktop-xubuntu/
+- https://unix.stackexchange.com/questions/33376/debian-dhcpd-no-subnet-declaration-for-eth0
 
 
 ## Agents
