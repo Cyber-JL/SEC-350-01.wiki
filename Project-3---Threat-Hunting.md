@@ -23,6 +23,9 @@ You may team with up to one other student on this project and it is expected tha
 - Record at High resolution
 - If teamed up, make sure both team members have a voice
 
+## Required Infrastructure: 
+- kali and attack network
+
 ![image](https://user-images.githubusercontent.com/70959569/230926961-cb9eccf3-b39a-401d-acea-cff316322fae.png)
 
 ## Threat Actor: APT43 
@@ -39,9 +42,6 @@ You may team with up to one other student on this project and it is expected tha
 - https://securelist.com/the-kimsuky-operation-a-north-korean-apt/57915/
 - https://www.kali.org/tools/mimikatz/
 - https://www.liquidweb.com/kb/how-to-install-and-use-mimikatz/
-
-## Required Infrastructure: 
-- kali and use machines that are already in place
 
 ## Wazuh info source:
 - https://documentation.wazuh.com/current/user-manual/index.html 
