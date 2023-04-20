@@ -98,8 +98,8 @@ You may team with up to one other student on this project and it is expected tha
 - https://ubuntu.com/server/docs/network-dhcp
 - https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
 - https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
-- https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
-- https://linuxconfig.org/how-to-install-gnome-on-ubuntu-20-04-lts-focal-fossa
+- [https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
+- https://itsfoss.com/install-xfce-desktop-xubuntu/
 
 
 ## Agents
