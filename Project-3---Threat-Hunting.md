@@ -80,6 +80,13 @@ You may team with up to one other student on this project and it is expected tha
 - https://github.com/Yara-Rules/rules/blob/master/malware/MALW_Miscelanea.yar
 - https://github.com/Yara-Rules/rules/blob/master/malware/MALW_kirbi_mimikatz.yar
 - https://github.com/Neo23x0/yarGen
+- https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/how-to-collect-wlogs.html#windows-eventlog-vs-windows-eventchannel
+- https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/how-to-collect-wlogs.html#monitor-the-windows-event-log-with-wazuh
+- https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/how-to-collect-wlogs.html#monitor-the-windows-event-channel-with-wazuh
+- https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/fim-configuration.html
+- https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/index.html
+- https://documentation.wazuh.com/current/user-manual/capabilities/command-monitoring/command-configuration.html
+
 
 ## payloads
 - https://github.com/gentilkiwi/mimikatz/releases
