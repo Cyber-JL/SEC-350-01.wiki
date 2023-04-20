@@ -26,7 +26,7 @@ You may team with up to one other student on this project and it is expected tha
 ## Required Infrastructure: 
 - kali and attack network
 
-![image](https://user-images.githubusercontent.com/70959569/230926961-cb9eccf3-b39a-401d-acea-cff316322fae.png)
+![image](https://user-images.githubusercontent.com/70959569/233458056-cf4fc6d1-6f33-40de-a95e-cfa47d259e42.png)
 
 ## Threat Actor: APT43 
 ### TTPs
