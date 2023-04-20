@@ -9,6 +9,20 @@ Investigate a threat actor's TTPs.  For instance, Vice Society uses powershell l
 
 You may team with up to one other student on this project and it is expected that project teams will work independently of one another.  A natural division of labor would be for one student to model attacker behavior and the other to develop the means to detect it.
 
+- A note on grading, I drop the worst grade in labs and assignments and will drop the worst of the grades for Project 1 and 2.   This final project is not dropped, so please do apply yourselves.  You will need all three weeks to do it right.
+
+## Deliverable 1 - A video demonstration where you 
+- Introduce your threat actor and the specific TTPs you are looking for.  Who are they and what is their attribution and motivation.  Provide an overview of a specific incident attributed to this attacker. (5 Points)
+- Create the conditions that generate the telemetry that are associated with at least three of your TTPs.  This could be logs, active processes, strange use of powershell, files, callouts to specific IPs or DNS ,hashes etc…(5 points)
+- Use your chosen detection tools to identify the host, process, file or activity that flags activity by your chosen threat actor.  Dashboards in wazuh or your selected SIEM are encouraged, alternatively, canned queries with your conditions are fine too.
+- Your demonstration should briefly cover the documentation you've written that documents any client modifications (example, enabling powershell logging), agent deployment and configuration, server monitoring configuration. (4 points)
+- Lastly, If you were on a team, discuss who did what and any difficulties encountered in the project.(1 point)
+
+## Notes:
+- Rehearse and organize. 
+- Record at High resolution
+- If teamed up, make sure both team members have a voice
+
 ![image](https://user-images.githubusercontent.com/70959569/230926961-cb9eccf3-b39a-401d-acea-cff316322fae.png)
 
 ## Threat Actor: APT43 
@@ -63,19 +77,6 @@ You may team with up to one other student on this project and it is expected tha
 - https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
 - https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
 
-- A note on grading, I drop the worst grade in labs and assignments and will drop the worst of the grades for Project 1 and 2.   This final project is not dropped, so please do apply yourselves.  You will need all three weeks to do it right.
-
-## Deliverable 1 - A video demonstration where you 
-- Introduce your threat actor and the specific TTPs you are looking for.  Who are they and what is their attribution and motivation.  Provide an overview of a specific incident attributed to this attacker. (5 Points)
-- Create the conditions that generate the telemetry that are associated with at least three of your TTPs.  This could be logs, active processes, strange use of powershell, files, callouts to specific IPs or DNS ,hashes etc…(5 points)
-- Use your chosen detection tools to identify the host, process, file or activity that flags activity by your chosen threat actor.  Dashboards in wazuh or your selected SIEM are encouraged, alternatively, canned queries with your conditions are fine too.
-- Your demonstration should briefly cover the documentation you've written that documents any client modifications (example, enabling powershell logging), agent deployment and configuration, server monitoring configuration. (4 points)
-- Lastly, If you were on a team, discuss who did what and any difficulties encountered in the project.(1 point)
-
-## Notes:
-- Rehearse and organize. 
-- Record at High resolution
-- If teamed up, make sure both team members have a voice
 
 ## Agents
 - deploy yara rule integration onto wazuh agents
