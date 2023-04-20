@@ -95,7 +95,7 @@ You may team with up to one other student on this project and it is expected tha
 - https://github.com/InQuest/malware-samples
 
 ## DHCP server changes
-- [https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
+- https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
 - https://itsfoss.com/install-xfce-desktop-xubuntu/
 - https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/networking_guide/sec-configuring_a_multihomed_dhcp_server
 - https://ubuntu.com/server/docs/network-dhcp
