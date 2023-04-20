@@ -29,6 +29,29 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/230926961-cb9eccf3-b39a-401d-acea-cff316322fae.png)
 
 ## Threat Actor: APT43 
+### TTPs
+- Initial Access
+   - T1566 Phishing: achieved through manipulation of nginx site
+
+- Resource Development
+   - T1584 Compromise Infrastructure: achieved through manipulation of nginx site
+
+- Execution
+   - T1059 Command and Scripting Interpreter
+   - T1059.001 PowerShell
+   - T1059.003 Windows Command Shell
+   - T1204.002 Malicious File
+
+- Command and Control
+   - T1105 Ingress Tool Transfer: done through kali box
+  
+## Tools to achieve attack
+- metasploit
+- mimikatz
+- Remote Access Trojan (RAT)
+
+# Sources
+## Threat Actor: APT43 
 - https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report 
 - https://attack.mitre.org/groups/G0094/ 
 - https://blog.alyac.co.kr/2234 
