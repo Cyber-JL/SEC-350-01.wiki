@@ -111,8 +111,3 @@ You may team with up to one other student on this project and it is expected tha
 - https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
 - https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
 - https://unix.stackexchange.com/questions/33376/debian-dhcpd-no-subnet-declaration-for-eth0
-
-
-## Agents
-- deploy yara rule integration onto wazuh agents
-https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html 
