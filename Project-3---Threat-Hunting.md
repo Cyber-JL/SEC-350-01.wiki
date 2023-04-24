@@ -50,6 +50,15 @@ You may team with up to one other student on this project and it is expected tha
 - mimikatz
 - Remote Access Trojan (RAT)
 
+## Prep
+### Kali (Attacker Machine)
+- install FatRat
+![image](https://user-images.githubusercontent.com/70959569/234086027-932cc8d4-cc51-43b5-8b0d-d30f028aab3b.png)
+![image](https://user-images.githubusercontent.com/70959569/234086197-117144ab-e263-4f35-b8b0-2bfb60ae2013.png)
+![image](https://user-images.githubusercontent.com/70959569/234086301-5a0fad91-802c-4cbb-8908-f6b53ae46c73.png)
+
+
+
 ## Attack simulation
 ### Enumeration
 
@@ -97,15 +106,10 @@ You may team with up to one other student on this project and it is expected tha
 ## payloads
 - https://github.com/gentilkiwi/mimikatz/releases
 - https://github.com/AHXR/ghost
-- https://github.com/quasar/Quasar
-- https://github.com/nathanlopez/Stitch
+- https://github.com/screetsec/TheFatRat
 - https://github.com/GiacomoLaw/Keylogger
 - https://github.com/SaturnsVoid/GoBot2
-- https://github.com/alvin-tosh/Malware-Exhibit
-- https://github.com/vxunderground/MalwareSourceCode
-- https://github.com/m0nad/Diamorphine
 - https://github.com/UBoat-Botnet/UBoat
-- https://github.com/InQuest/malware-samples
 
 ## DHCP server changes
 - https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
