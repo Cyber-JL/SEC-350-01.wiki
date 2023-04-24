@@ -50,6 +50,12 @@ You may team with up to one other student on this project and it is expected tha
 - mimikatz
 - Remote Access Trojan (RAT)
 
+## Attack simulation
+### Enumeration
+
+![image](https://user-images.githubusercontent.com/70959569/234084702-147402af-f1ca-44fd-80f3-120c40018ca5.png)
+![image](https://user-images.githubusercontent.com/70959569/234084735-d35f356a-273c-41dc-847e-72dba5c01dc0.png)
+
 # Sources
 ## Threat Actor: APT43 
 - https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report 
