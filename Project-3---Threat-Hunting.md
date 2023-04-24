@@ -57,6 +57,8 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/234086197-117144ab-e263-4f35-b8b0-2bfb60ae2013.png)
 ![image](https://user-images.githubusercontent.com/70959569/234086301-5a0fad91-802c-4cbb-8908-f6b53ae46c73.png)
 ![image](https://user-images.githubusercontent.com/70959569/234088071-73fdabc8-3331-4f89-b499-da7498556dd3.png)
+![image](https://user-images.githubusercontent.com/70959569/234088551-10bd4d5e-0b72-4323-a4f0-148651f41b42.png)
+
 
 ## Attack simulation
 ### Enumeration
