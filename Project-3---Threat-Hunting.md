@@ -51,13 +51,7 @@ You may team with up to one other student on this project and it is expected tha
 - Remote Access Trojan (RAT)
 
 ## Prep
-### Kali (Attacker Machine)
-- install FatRat
-![image](https://user-images.githubusercontent.com/70959569/234086027-932cc8d4-cc51-43b5-8b0d-d30f028aab3b.png)
-![image](https://user-images.githubusercontent.com/70959569/234086197-117144ab-e263-4f35-b8b0-2bfb60ae2013.png)
-![image](https://user-images.githubusercontent.com/70959569/234086301-5a0fad91-802c-4cbb-8908-f6b53ae46c73.png)
-![image](https://user-images.githubusercontent.com/70959569/234088071-73fdabc8-3331-4f89-b499-da7498556dd3.png)
-![image](https://user-images.githubusercontent.com/70959569/234088551-10bd4d5e-0b72-4323-a4f0-148651f41b42.png)
+
 
 
 ## Attack simulation
@@ -65,6 +59,9 @@ You may team with up to one other student on this project and it is expected tha
 
 ![image](https://user-images.githubusercontent.com/70959569/234084702-147402af-f1ca-44fd-80f3-120c40018ca5.png)
 ![image](https://user-images.githubusercontent.com/70959569/234084735-d35f356a-273c-41dc-847e-72dba5c01dc0.png)
+
+![image](https://user-images.githubusercontent.com/70959569/234116409-55198e29-5220-434e-b1f4-e69ec4020bb6.png)
+
 
 # Sources
 ## Threat Actor: APT43 
