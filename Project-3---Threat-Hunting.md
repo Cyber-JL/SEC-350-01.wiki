@@ -60,7 +60,6 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/234084702-147402af-f1ca-44fd-80f3-120c40018ca5.png)
 ![image](https://user-images.githubusercontent.com/70959569/234084735-d35f356a-273c-41dc-847e-72dba5c01dc0.png)
 
-![image](https://user-images.githubusercontent.com/70959569/234116409-55198e29-5220-434e-b1f4-e69ec4020bb6.png)
 
 
 # Sources
