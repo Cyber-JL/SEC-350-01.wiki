@@ -98,12 +98,20 @@ You may team with up to one other student on this project and it is expected tha
 - https://github.com/Yara-Rules/rules/blob/master/malware/MALW_Miscelanea.yar
 - https://github.com/Yara-Rules/rules/blob/master/malware/MALW_kirbi_mimikatz.yar
 - https://github.com/Neo23x0/yarGen
-- https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/how-to-collect-wlogs.html#windows-eventlog-vs-windows-eventchannel
-- https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/how-to-collect-wlogs.html#monitor-the-windows-event-log-with-wazuh
-- https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/how-to-collect-wlogs.html#monitor-the-windows-event-channel-with-wazuh
+- https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/how-to-collect-wlogs.html
 - https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/fim-configuration.html
+- https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/fim-configuration.html#configuring-reporting-new-files
 - https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/index.html
+- https://documentation.wazuh.com/current/user-manual/capabilities/system-calls-monitoring/audit-configuration.html
 - https://documentation.wazuh.com/current/user-manual/capabilities/command-monitoring/command-configuration.html
+- https://documentation.wazuh.com/current/proof-of-concept-guide/audit-commands-run-by-user.html
+- https://documentation.wazuh.com/current/proof-of-concept-guide/poc-detect-trojan.html
+- https://documentation.wazuh.com/current/proof-of-concept-guide/poc-detect-trojan.html
+- https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids-suricata.html
+- https://documentation.wazuh.com/current/proof-of-concept-guide/detect-unauthorized-processes-netcat.html
+- https://documentation.wazuh.com/current/proof-of-concept-guide/poc-file-integrity-monitoring.html
+- https://documentation.wazuh.com/current/user-manual/ruleset/index.html
+- https://github.com/wazuh/wazuh/tree/4.4/ruleset
 
 
 ## payloads
