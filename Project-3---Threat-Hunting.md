@@ -116,7 +116,10 @@ You may team with up to one other student on this project and it is expected tha
 
 ## payloads
 - https://github.com/gentilkiwi/mimikatz/releases
+   - https://book.hacktricks.xyz/windows-hardening/stealing-credentials
+   - https://cheats.philkeeble.com/active-directory/mimikatz
 - https://github.com/g0tmi1k/msfpc/tree/8007ef2142e43dc5e97edf84f40ac012f94a3e8f
+- https://github.com/quasar/Quasar 
 - https://github.com/GiacomoLaw/Keylogger
 - https://github.com/UBoat-Botnet/UBoat
 
