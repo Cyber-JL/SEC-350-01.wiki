@@ -343,6 +343,15 @@ You may team with up to one other student on this project and it is expected tha
 
 
 ## DHCP Server
+![image](https://user-images.githubusercontent.com/70959569/234961908-b71cf42c-b43d-4861-8ccd-107e82cc8d96.png)
+![image](https://user-images.githubusercontent.com/70959569/234962017-c3d61815-24f3-4c6a-b195-c46f3531bae9.png)
+![image](https://user-images.githubusercontent.com/70959569/234962314-3a67258f-d1b1-4f4f-9e30-c85569b33a81.png)
+![image](https://user-images.githubusercontent.com/70959569/234962367-0947ddfb-eeea-43e0-8382-90f3f6b76726.png)
+![image](https://user-images.githubusercontent.com/70959569/234962409-ba20d9ec-eed3-4b1e-9517-58ecab4b1e20.png)
+![image](https://user-images.githubusercontent.com/70959569/234962470-234c8e7b-a054-41fb-9bce-a5fb6afa2d7d.png)
+![image](https://user-images.githubusercontent.com/70959569/234962501-69f86f30-1234-44b5-a88c-59955a9482a4.png)
+![image](https://user-images.githubusercontent.com/70959569/234962616-9c2c520a-3eda-4bf6-8d30-c1addddc8397.png)
+
 # Attack simulation
 ## Enumeration
 
