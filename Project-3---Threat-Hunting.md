@@ -52,8 +52,8 @@ You may team with up to one other student on this project and it is expected tha
 - Remote Access Trojan (RAT)
 
 # Prep
-## Wazuh Server
-### Yara Rule Integration
+## Yara Rule Integration
+### Wazuh Manager
 1. In the `/var/ossec/etc/decoders/local_decoder.xml` file add the following custom decoders:
 
        # This extracts information from the YARA scan results
@@ -162,8 +162,7 @@ You may team with up to one other student on this project and it is expected tha
        sudo curl https://wazuh-demo.s3-us-west-1.amazonaws.com/mirai --output /root/mirai
        sudo curl https://wazuh-demo.s3-us-west-1.amazonaws.com/xbash --output /root/Xbash
 
-## Wazuh Agents
-### Yara Rule Intigration on Linux
+### Wazuh Agents
 1. Download, compile, and install YARA:
 
        sudo apt update
@@ -257,90 +256,300 @@ You may team with up to one other student on this project and it is expected tha
 
       sudo systemctl restart wazuh-agent
 
-### Yara Rule Intigration on Windows
+### Windows Agent
 1. Download Python executable installer the [official Python website](https://www.python.org/downloads/windows/).
 1. Run the Python installer once downloaded and make sure to check the following boxes:
-1.1 `Install launcher for all users`
-1.1 `Add Python 3.X to PATH.` This places the interpreter in the execution path.
+
+       `Install launcher for all users`
+       `Add Python 3.X to PATH.` This places the interpreter in the execution path.
+
 1. Download and install the latest [Visual C++ Redistributable package](https://aka.ms/vs/17/release/vc_redist.x64.exe).
 1. Open PowerShell with administrator privileges to download and extract YARA:
 
-      Invoke-WebRequest -Uri https://github.com/VirusTotal/yara/releases/download/v4.2.3/yara-4.2.3-2029-win64.zip -OutFile v4.2.3-2029-win64.zip
-      Expand-Archive v4.2.3-2029-win64.zip; Remove-Item v4.2.3-2029-win64.zip
+       Invoke-WebRequest -Uri https://github.com/VirusTotal/yara/releases/download/v4.2.3/yara-4.2.3-2029-win64.zip - OutFile v4.2.3-2029-win64.zip
+       Expand-Archive v4.2.3-2029-win64.zip; Remove-Item v4.2.3-2029-win64.zip
 
 1. Create a directory called C:\Program Files (x86)\ossec-agent\active-response\bin\yara\ and copy the YARA executable into it:
 
-      mkdir 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\'
-      cp .\v4.2.3-2029-win64\yara64.exe 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\'
+       mkdir 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\'
+       cp .\v4.2.3-2029-win64\yara64.exe 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\'
 
 1. Install the valhallaAPI module:
 
-      pip install valhallaAPI
+       pip install valhallaAPI
 
 1. Copy the following script and save it as download_yara_rules.py:
 
-      from valhallaAPI.valhalla import ValhallaAPI
+       from valhallaAPI.valhalla import ValhallaAPI
 
-      v = ValhallaAPI(api_key="1111111111111111111111111111111111111111111111111111111111111111")
-      response = v.get_rules_text()
+       v = ValhallaAPI(api_key="1111111111111111111111111111111111111111111111111111111111111111")
+       response = v.get_rules_text()
 
-      with open('yara_rules.yar', 'w') as fh:
-          fh.write(response)
+       with open('yara_rules.yar', 'w') as fh:
+           fh.write(response)
 
 1. Run the following commands to download the rules and place them in the `C:\Program Files (x86)\ossec-agent\active-response\bin\yara\rules\ directory`:
 
-      python.exe download_yara_rules.py
-      mkdir 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\rules\'
-      cp yara_rules.yar 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\rules\'
+       python.exe download_yara_rules.py
+       mkdir 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\rules\'
+       cp yara_rules.yar 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\rules\'
 
 1. Create the yara.bat script in the `C:\Program Files (x86)\ossec-agent\active-response\bin\` directory. This is necessary for the Wazuh-YARA active response scans:
 
-      @echo off
+       @echo off
 
-      setlocal enableDelayedExpansion
+       setlocal enableDelayedExpansion
 
-      reg Query "HKLM\Hardware\Description\System\CentralProcessor\0" | find /i "x86" > NUL && SET OS=32BIT || SET OS=64BIT
+       reg Query "HKLM\Hardware\Description\System\CentralProcessor\0" | find /i "x86" > NUL && SET OS=32BIT || SET OS=64BIT
 
 
-      if %OS%==32BIT (
-          SET log_file_path="%programfiles%\ossec-agent\active-response\active-responses.log"
-      )
+       if %OS%==32BIT (
+           SET log_file_path="%programfiles%\ossec-agent\active-response\active-responses.log"
+       )
 
-      if %OS%==64BIT (
-          SET log_file_path="%programfiles(x86)%\ossec-agent\active-response\active-responses.log"
-      )
+       if %OS%==64BIT (
+           SET log_file_path="%programfiles(x86)%\ossec-agent\active-response\active-responses.log"
+       )
 
-      set input=
-      for /f "delims=" %%a in ('PowerShell -command "$logInput = Read-Host; Write-Output $logInput"') do (
+       set input=
+       for /f "delims=" %%a in ('PowerShell -command "$logInput = Read-Host; Write-Output $logInput"') do (
           set input=%%a
-      )
+       )
 
+ 
+       set json_file_path="C:\Program Files (x86)\ossec-agent\active-response\stdin.txt"
+       set syscheck_file_path=
+       echo %input% > %json_file_path%
 
-      set json_file_path="C:\Program Files (x86)\ossec-agent\active-response\stdin.txt"
-      set syscheck_file_path=
-      echo %input% > %json_file_path%
+       for /F "tokens=* USEBACKQ" %%F in (`Powershell -Nop -C "(Get-Content 'C:\Program Files (x86)\ossec-agent\active-response\stdin.txt'|ConvertFrom-Json).parameters.alert.syscheck.path"`) do (set syscheck_file_path=%%F)
 
-      for /F "tokens=* USEBACKQ" %%F in (`Powershell -Nop -C "(Get-Content 'C:\Program Files (x86)\ossec-agent\active-            response\stdin.txt'|ConvertFrom-Json).parameters.alert.syscheck.path"`) do (
-      set syscheck_file_path=%%F
-      )
-
-      del /f %json_file_path%
-      set yara_exe_path="C:\Program Files (x86)\ossec-agent\active-response\bin\yara\yara64.exe"
-      set yara_rules_path="C:\Program Files (x86)\ossec-agent\active-response\bin\yara\rules\yara_rules.yar"
-      echo %syscheck_file_path% >> %log_file_path%
-      for /f "delims=" %%a in ('powershell -command "& \"%yara_exe_path%\" \"%yara_rules_path%\" \"%syscheck_file_path%\""') do (
-    echo wazuh-yara: INFO - Scan result: %%a >> %log_file_path%
-      )
-
-      exit /b
+       del /f %json_file_path%
+       set yara_exe_path="C:\Program Files (x86)\ossec-agent\active-response\bin\yara\yara64.exe"
+       set yara_rules_path="C:\Program Files (x86)\ossec-agent\active-response\bin\yara\rules\yara_rules.yar"
+       echo %syscheck_file_path% >> %log_file_path%
+       for /f "delims=" %%a in ('powershell -command "& \"%yara_exe_path%\" \"%yara_rules_path%\" \"%syscheck_file_path%\""') do (echo wazuh-yara: INFO - Scan result: %%a >> %log_file_path%)
+       exit /b
 
 1. Add the `C:\Users\<USER_NAME>\Downloads` directory for monitoring within the `<syscheck>` block in the Wazuh agent configuration file `C:\Program Files (x86)\ossec-agent\ossec.conf`. Replace `<USER_NAME>` with the username of the endpoint:
 
-      <directories realtime="yes">C:\Users\<USER_NAME>\Downloads</directories>
+       <directories realtime="yes">C:\Users\<USER_NAME>\Downloads</directories>
+
 1. Restart the Wazuh agent to apply the configuration changes:
 
-      Restart-Service -Name wazuh
+       Restart-Service -Name wazuh
 
+## Collect Windows Logs
+1. In `C:\Program Files (x86)\ossec-agent\ossec.conf` add the following:
+
+       <localfile>
+           <location>Security</location>
+           <log_format>eventlog</log_format>
+       </localfile>
+
+       <localfile>
+           <location>Microsoft-Windows-PrintService/Operational</location>
+           <log_format>eventchannel</log_format>
+       </localfile>
+
+       <localfile>
+         <location>Powershell</location>
+         <log_format>eventchannel</log_format>
+       </localfile>
+
+       <localfile>
+         <location>Terminal Services</location>
+         <log_format>eventchannel</log_format>
+       </localfile>
+
+       <localfile>
+         <location>Remote Access</location>
+         <log_format>eventchannel</log_format>
+       </localfile>
+
+## File integrity monitoring
+### Wazuh Manager
+1. in `/var/ossec/etc/rules/local_rules.xml` add the following
+
+       # Configuring the alert severity for the monitored files
+       <rule id="100345" level="12">
+         <if_group>syscheck</if_group>
+         <match>/var/www/html/index.nginx-debian.html</match>
+         <description>Changes to /var/www/html/index.nginx-debian.html - Critical file!</description>
+       </rule>
+
+### Linux Agent
+1. in `/var/ossec/etc/ossec.conf` add the following:
+
+       # Configuring syscheck 
+       <syscheck>
+         <directories check_all="yes">/etc,/usr/bin,/usr/sbin</directories>
+         <directories check_all="yes">/root/users.txt,/bsd,/root/db.html</directories>
+       </syscheck>
+       <syscheck>
+         <directories check_all="yes">/home/*/Downloads</directories>
+       </syscheck>
+       # Configuring reporting new files
+       <syscheck>
+         <alert_new_files>yes</alert_new_files>
+       </syscheck>
+
+### Windows Agnet
+1. In `C:\Program Files (x86)\ossec-agent\ossec.conf` add the following:
+  
+       # Configuring Windows registry
+       <syscheck>
+         <windows_registry arch="both" check_all="yes">HKEY_LOCAL_MACHINE\SOFTWARE</windows_registry>
+         <windows_registry arch="32bit" check_all="no" check_mtime="yes">HKEY_LOCAL_MACHINE\SYSTEM\Setup</windows_registry>
+       </syscheck>
+       # Configuring reporting file and registry value changes
+       <syscheck>
+         <directories check_all="yes" realtime="yes" report_changes="yes">/test</directories>
+         <windows_registry arch="64bit" report_changes="yes">HKEY_LOCAL_MACHINE\SYSTEM\Setup</windows_registry>
+       </syscheck>
+
+## Malware detection 
+### Wazuh Manager
+1. in `/var/ossec/etc/rules/local_rules.xml` add the following
+
+         # File integrity monitoring and threat detection rules
+         <group name="linux, webshell, windows,">
+           <!-- This rule detects file creation. -->
+           <rule id="100500" level="12">
+             <if_sid>554</if_sid>
+             <field name="file" type="pcre2">         ( i).php$|.phtml$|.php3$|.php4$|.php5$|.phps$|.phar$|.asp$|.aspx$|.jsp$|.cshtml$|.vbhtml$</field>
+             <description>[File creation]: Possible web shell scripting file ($(file)) created</description>
+             <mitre>
+               <id>T1105</id>
+               <id>T1505</id>
+             </mitre>
+           </rule>
+
+           <!-- This rule detects file modification. -->
+           <rule id="100501" level="12">
+             <if_sid>550</if_sid>
+             <field name="file" type="pcre2">(?i).php$|.phtml$|.php3$|.php4$|.php5$|.phps$|.phar$|.asp$|.aspx$|.jsp$|.cshtml$|.vbhtml$</field>
+             <description>[File modification]: Possible web shell content added in $(file)</description>
+             <mitre>
+               <id>T1105</id>
+               <id>T1505</id>
+             </mitre>
+           </rule>
+
+           <!-- This rule detects files modified with PHP web shell signatures. -->
+           <rule id="100502" level="15">
+             <if_sid>100501</if_sid>
+             <field name="changed_content" type="pcre2">(?i)passthru|exec|eval|shell_exec|assert|str_rot13|system|phpinfo|base64_decode|chmod|mkdir|fopen|fclose|readfile|show_source|proc_open|pcntl_exec|execute|WScript.Shell|WScript.Network|FileSystemObject|Adodb.stream</field>
+             <description>[File Modification]: File $(file) contains a web shell</description>
+             <mitre>
+               <id>T1105</id>
+               <id>T1505.003</id>
+             </mitre>
+           </rule>
+         </group>
+
+
+### Linux Agent
+1. in `/var/ossec/etc/ossec.conf` add the following:
+
+         # Rootkits behavior detection
+         <rootcheck>
+           <rootkit_files>etc/shared/rootkit_files.txt</rootkit_files>
+           <rootkit_trojans>etc/shared/rootkit_trojans.txt</rootkit_trojans>
+         </rootcheck>
+## Monitoring system calls
+### Linux Agent
+1. Install auditd
+
+       apt-get install auditd
+
+1. in `/var/ossec/etc/ossec.conf` add the following:
+
+       <localfile>
+         <log_format>audit</log_format>
+         <location>/var/log/audit/audit.log</location>
+       </localfile>
+
+1. Restart the agent
+
+       systemctl restart wazuh-agent
+
+## Command monitoring
+### Wazuh Managment
+1. in `/var/ossec/etc/rules/local_rules.xml` add the following
+
+       # Monitor running Windows processes
+       <rule id="100010" level="6">
+         <if_sid>530</if_sid>
+         <match>^ossec: output: 'tasklist'</match>
+         <description>Important process not running.</description>
+         <group>process_monitor,</group>
+       </rule>
+
+       <rule id="100011" level="0">
+         <if_sid>100010</if_sid>
+         <match>notepad.exe</match>
+         <description>Processes running as expected</description>
+         <group>process_monitor,</group>
+       </rule>
+
+       # Disk space utilization
+       <rule id="531" level="7" ignore="7200">
+         <if_sid>530</if_sid>
+         <match>ossec: output: 'df -P': /dev/</match>
+         <regex>100%</regex>
+         <description>Partition usage reached 100% (disk space monitor).</description>
+         <group>low_diskspace,pci_dss_10.6.1,</group>
+       </rule>
+
+       # Check if the output changed
+       <rule id="533" level="7">
+         <if_sid>530</if_sid>
+        <match>ossec: output: 'netstat listening ports</match>
+         <check_diff />
+         <description>Listened ports status (netstat) changed (new port opened or closed).</description>
+         <group>pci_dss_10.2.7,pci_dss_10.6.1,gpg13_10.1,gdpr_IV_35.7.d,</group>
+       </rule>
+
+       # Load average
+       <rule id="100101" level="7" ignore="7200">
+         <if_sid>530</if_sid>
+         <match>ossec: output: 'uptime': </match>
+         <regex>load average: 2.</regex>
+         <description>Load average reached 2..</description>
+       </rule>
+
+### Linux Agent
+1. in `/var/ossec/etc/ossec.conf` add the following:
+
+       # Disk space utilization
+       <localfile>
+           <log_format>command</log_format>
+           <command>df -P</command>
+       </localfile>
+
+       # Check if the output changed
+       <localfile>
+         <log_format>full_command</log_format>
+         <command>netstat -tulpn | sed 's/\([[:alnum:]]\+\)\ \+[[:digit:]]\+\ \+[[:digit:]]\+\ \+\(.*\):\([[:digit:]]*\)\ \+\([0-9\.\:\*]\+\).\+\ \([[:digit:]]*\/[[:alnum:]\-]*\).*/\1 \2 == \3 == \4 \5/' | sort -k 4 -g | sed 's/ == \(.*\) ==/:\1/' | sed 1,2d</command>
+         <alias>netstat listening ports</alias>
+         <frequency>360</frequency>
+       </localfile>
+
+       # Load average
+       <localfile>
+           <log_format>command</log_format>
+           <command>uptime</command>
+       </localfile>
+
+### Windows Agnet
+1.  In `C:\Program Files (x86)\ossec-agent\ossec.conf` add the following:
+
+       # Monitor running Windows processes
+       <localfile>
+           <log_format>full_command</log_format>
+           <command>tasklist</command>
+          <frequency>120</frequency>
+       </localfile>
 
 ## DHCP Server
 ![image](https://user-images.githubusercontent.com/70959569/234961908-b71cf42c-b43d-4861-8ccd-107e82cc8d96.png)
