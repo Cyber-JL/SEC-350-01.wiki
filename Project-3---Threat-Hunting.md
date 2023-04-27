@@ -390,7 +390,6 @@ You may team with up to one other student on this project and it is expected tha
 1. https://documentation.wazuh.com/current/proof-of-concept-guide/detect-unauthorized-processes-netcat.html
 1. https://documentation.wazuh.com/current/proof-of-concept-guide/poc-file-integrity-monitoring.html
 1. https://documentation.wazuh.com/current/user-manual/ruleset/index.html
-1. https://github.com/wazuh/wazuh/tree/4.4/ruleset
 
 
 ## payloads
