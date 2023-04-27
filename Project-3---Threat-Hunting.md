@@ -24,13 +24,13 @@ You may team with up to one other student on this project and it is expected tha
 - Record at High resolution
 - If teamed up, make sure both team members have a voice
 
-## Required Infrastructure: 
+# Required Infrastructure: 
 - kali and attack network
 
 ![image](https://user-images.githubusercontent.com/70959569/233458056-cf4fc6d1-6f33-40de-a95e-cfa47d259e42.png)
 
-## Threat Actor: APT43 
-### TTPs
+# Threat Actor: APT43 
+## TTPs
 - Initial Access
    - T1566 Phishing: achieved through manipulation of nginx site
 
@@ -51,12 +51,300 @@ You may team with up to one other student on this project and it is expected tha
 - mimikatz
 - Remote Access Trojan (RAT)
 
-## Prep
+# Prep
+## Wazuh Server
+### Yara Rule Integration
+1. In the `/var/ossec/etc/decoders/local_decoder.xml` file add the following custom decoders:
+
+       # This extracts information from the YARA scan results
+       <decoder name="yara_decoder">
+         <prematch>wazuh-yara:</prematch>
+       </decoder>
+
+       <decoder name="yara_decoder1">
+         <parent>yara_decoder</parent>
+         <regex>wazuh-yara: (\S+) - Scan result: (\S+) (\S+)</regex>
+         <order>log_type, yara_rule, yara_scanned_file</order>
+       </decoder>
+1. In the `/var/ossec/etc/rules/local_rules.xml` add the following custom rules:
+       
+       # FOR LINUX
+       <group name="syscheck,">
+         <rule id="100300" level="7">
+           <if_sid>550</if_sid>
+           <field name="file">/root/</field>
+           <description>File modified in /root directory.</description>
+         </rule>
+         <rule id="100301" level="7">
+           <if_sid>554</if_sid>
+          <field name="file">/root/</field>
+           <description>File added to /root directory.</description>
+         </rule>
+       </group>
+
+       <group name="yara,">
+         <rule id="108000" level="0">
+           <decoded_as>yara_decoder</decoded_as>
+           <description>Yara grouping rule</description>
+         </rule>
+         <rule id="108001" level="12">
+           <if_sid>108000</if_sid>
+           <match>wazuh-yara: INFO - Scan result: </match>
+           <description>File "$(yara_scanned_file)" is a positive match. Yara rule: $(yara_rule)</description>
+         </rule>
+
+       # FOR WINDOWS Replace <USER_NAME> with the username of the endpoint. 
+         <group name="syscheck,">
+           <rule id="100303" level="7">
+             <if_sid>550</if_sid>
+             <field name="file">C:\\Users\\<USER_NAME>\\Downloads</field>
+             <description>File modified in C:\Users\<USER_NAME>\Downloads directory.</description>
+           </rule>
+           <rule id="100304" level="7">
+             <if_sid>554</if_sid>
+             <field name="file">C:\\Users\\<USER_NAME>\\Downloads</field>
+             <description>File added to C:\Users\<USER_NAME>\Downloads  directory.</description>
+           </rule>
+         </group>
+
+         <group name="yara,">
+           <rule id="108000" level="0">
+             <decoded_as>yara_decoder</decoded_as>
+             <description>Yara grouping rule</description>
+           </rule>
+
+           <rule id="108001" level="12">
+             <if_sid>108000</if_sid>
+             <match>wazuh-yara: INFO - Scan result: </match>
+             <description>File "$(yara_scanned_file)" is a positive match. Yara rule: $(yara_rule)</description>
+           </rule>
+         </group>
+
+1. Edit the `/var/ossec/etc/ossec.conf` and Configure the execution of the YARA script when files are added or modified to a monitored directory by adding the following:
+ 
+       # FOR LINUX
+       <ossec_config>
+         <command>
+           <name>yara_linux</name>
+           <executable>yara.sh</executable>
+           <extra_args>-yara_path /usr/local/bin -yara_rules /tmp/yara/rules/yara_rules.yar</extra_args>
+           <timeout_allowed>no</timeout_allowed>
+         </command>
+
+         <active-response>
+           <command>yara_linux</command>
+           <location>local</location>
+           <rules_id>100300,100301</rules_id>
+         </active-response>
+       </ossec_config>
+       
+       # FOR WINDOWS
+       <ossec_config>
+         <command>
+           <name>yara_windows</name>
+           <executable>yara.bat</executable>
+           <timeout_allowed>no</timeout_allowed>
+         </command>
+
+         <active-response>
+           <command>yara_windows</command>
+           <location>local</location>
+           <rules_id>100303,100304</rules_id>
+         </active-response>
+       </ossec_config>
+
+1. Restart the Wazuh manager to apply the configuration changes:
+
+       sudo systemctl restart wazuh-manager
+
+1. Download the malware samples to the /root/ directory of the monitored endpoint to test the rules:
+
+       sudo curl https://wazuh-demo.s3-us-west-1.amazonaws.com/mirai --output /root/mirai
+       sudo curl https://wazuh-demo.s3-us-west-1.amazonaws.com/xbash --output /root/Xbash
+
+## Wazuh Agents
+### Yara Rule Intigration on Linux
+1. Download, compile, and install YARA:
+
+       sudo apt update
+       sudo apt install -y make gcc autoconf libtool libssl-dev pkg-config
+       sudo curl -LO https://github.com/VirusTotal/yara/archive/v4.2.3.tar.gz
+       sudo tar -xvzf v4.2.3.tar.gz -C /usr/local/bin/ && rm -f v4.2.3.tar.gz
+       cd /usr/local/bin/yara-4.2.3/
+       sudo ./bootstrap.sh && sudo ./configure && sudo make && sudo make install && sudo make check
+
+1. Download YARA detection rules:
+
+       sudo mkdir -p /tmp/yara/rules
+       sudo curl 'https://valhalla.nextron-systems.com/api/v1/get' \
+       -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' \
+       -H 'Accept-Language: en-US,en;q=0.5' \
+       --compressed \
+       -H 'Referer: https://valhalla.nextron-systems.com/' \
+       -H 'Content-Type: application/x-www-form-urlencoded' \
+       -H 'DNT: 1' -H 'Connection: keep-alive' -H 'Upgrade-Insecure-Requests: 1' \
+       --data 'demo=demo&apikey=1111111111111111111111111111111111111111111111 111111111111111111&format=text' \
+       -o /tmp/yara/rules/yara_rules.yar
+
+1. Create a /var/ossec/active-response/bin/yara.sh file and add the content below. This is the active response script that executes YARA scans when FIM detects changes in the monitored directory:
+
+       #!/bin/bash
+       # Wazuh - Yara active response
+       # Copyright (C) 2015-2022, Wazuh Inc.
+       #
+       # This program is free software; you can redistribute it
+       # and/or modify it under the terms of the GNU General Public
+       # License (version 2) as published by the FSF - Free Software
+       # Foundation.
 
 
+       #------------------------- Gather parameters -------------------------#
 
-## Attack simulation
-### Enumeration
+       # Extra arguments
+       read INPUT_JSON
+       YARA_PATH=$(echo $INPUT_JSON | jq -r .parameters.extra_args[1])
+       YARA_RULES=$(echo $INPUT_JSON | jq -r .parameters.extra_args[3])
+       FILENAME=$(echo $INPUT_JSON | jq -r .parameters.alert.syscheck.path)
+
+       # Set LOG_FILE path
+       LOG_FILE="logs/active-responses.log"
+
+       size=0
+       actual_size=$(stat -c %s ${FILENAME})
+       while [ ${size} -ne ${actual_size} ]; do
+           sleep 1
+           size=${actual_size}
+           actual_size=$(stat -c %s ${FILENAME})
+       done
+
+       #----------------------- Analyze parameters -----------------------#
+
+       if [[ ! $YARA_PATH ]] || [[ ! $YARA_RULES ]]
+       then
+           echo "wazuh-yara: ERROR - Yara active response error. Yara path and rules parameters are mandatory." >>               ${LOG_FILE}
+           exit 1
+       fi
+
+       #------------------------- Main workflow --------------------------#
+
+       # Execute Yara scan on the specified filename
+       yara_output="$("${YARA_PATH}"/yara -w -r "$YARA_RULES" "$FILENAME")"
+
+       if [[ $yara_output != "" ]]
+       then
+           # Iterate every detected rule and append it to the LOG_FILE
+           while read -r line; do
+               echo "wazuh-yara: INFO - Scan result: $line" >> ${LOG_FILE}
+           done <<< "$yara_output"
+       fi
+
+       exit 0;
+
+1. Change the script ownership and permissions with the following commands:
+
+       sudo chmod 750 /var/ossec/active-response/bin/yara.sh
+       sudo chown root:wazuh /var/ossec/active-response/bin/yara.sh
+
+1. Install the jq utility to process the JSON data from the FIM alerts:
+
+       sudo apt install -y jq
+
+1. Add the following within the `<syscheck>` block of the Wazuh agent `/var/ossec/etc/ossec.conf` configuration file to monitor the `/root/` directory:
+
+      <directories realtime="yes">/root/</directories>
+
+1. Restart the Wazuh agent to apply the configuration changes:
+
+      sudo systemctl restart wazuh-agent
+
+### Yara Rule Intigration on Windows
+1. Download Python executable installer the [official Python website](https://www.python.org/downloads/windows/).
+1. Run the Python installer once downloaded and make sure to check the following boxes:
+1.1 `Install launcher for all users`
+1.1 `Add Python 3.X to PATH.` This places the interpreter in the execution path.
+1. Download and install the latest [Visual C++ Redistributable package](https://aka.ms/vs/17/release/vc_redist.x64.exe).
+1. Open PowerShell with administrator privileges to download and extract YARA:
+
+      Invoke-WebRequest -Uri https://github.com/VirusTotal/yara/releases/download/v4.2.3/yara-4.2.3-2029-win64.zip -OutFile v4.2.3-2029-win64.zip
+      Expand-Archive v4.2.3-2029-win64.zip; Remove-Item v4.2.3-2029-win64.zip
+
+1. Create a directory called C:\Program Files (x86)\ossec-agent\active-response\bin\yara\ and copy the YARA executable into it:
+
+      mkdir 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\'
+      cp .\v4.2.3-2029-win64\yara64.exe 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\'
+
+1. Install the valhallaAPI module:
+
+      pip install valhallaAPI
+
+1. Copy the following script and save it as download_yara_rules.py:
+
+      from valhallaAPI.valhalla import ValhallaAPI
+
+      v = ValhallaAPI(api_key="1111111111111111111111111111111111111111111111111111111111111111")
+      response = v.get_rules_text()
+
+      with open('yara_rules.yar', 'w') as fh:
+          fh.write(response)
+
+1. Run the following commands to download the rules and place them in the `C:\Program Files (x86)\ossec-agent\active-response\bin\yara\rules\ directory`:
+
+      python.exe download_yara_rules.py
+      mkdir 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\rules\'
+      cp yara_rules.yar 'C:\Program Files (x86)\ossec-agent\active-response\bin\yara\rules\'
+
+1. Create the yara.bat script in the `C:\Program Files (x86)\ossec-agent\active-response\bin\` directory. This is necessary for the Wazuh-YARA active response scans:
+
+      @echo off
+
+      setlocal enableDelayedExpansion
+
+      reg Query "HKLM\Hardware\Description\System\CentralProcessor\0" | find /i "x86" > NUL && SET OS=32BIT || SET OS=64BIT
+
+
+      if %OS%==32BIT (
+          SET log_file_path="%programfiles%\ossec-agent\active-response\active-responses.log"
+      )
+
+      if %OS%==64BIT (
+          SET log_file_path="%programfiles(x86)%\ossec-agent\active-response\active-responses.log"
+      )
+
+      set input=
+      for /f "delims=" %%a in ('PowerShell -command "$logInput = Read-Host; Write-Output $logInput"') do (
+          set input=%%a
+      )
+
+
+      set json_file_path="C:\Program Files (x86)\ossec-agent\active-response\stdin.txt"
+      set syscheck_file_path=
+      echo %input% > %json_file_path%
+
+      for /F "tokens=* USEBACKQ" %%F in (`Powershell -Nop -C "(Get-Content 'C:\Program Files (x86)\ossec-agent\active-            response\stdin.txt'|ConvertFrom-Json).parameters.alert.syscheck.path"`) do (
+      set syscheck_file_path=%%F
+      )
+
+      del /f %json_file_path%
+      set yara_exe_path="C:\Program Files (x86)\ossec-agent\active-response\bin\yara\yara64.exe"
+      set yara_rules_path="C:\Program Files (x86)\ossec-agent\active-response\bin\yara\rules\yara_rules.yar"
+      echo %syscheck_file_path% >> %log_file_path%
+      for /f "delims=" %%a in ('powershell -command "& \"%yara_exe_path%\" \"%yara_rules_path%\" \"%syscheck_file_path%\""') do (
+    echo wazuh-yara: INFO - Scan result: %%a >> %log_file_path%
+      )
+
+      exit /b
+
+1. Add the `C:\Users\<USER_NAME>\Downloads` directory for monitoring within the `<syscheck>` block in the Wazuh agent configuration file `C:\Program Files (x86)\ossec-agent\ossec.conf`. Replace `<USER_NAME>` with the username of the endpoint:
+
+      <directories realtime="yes">C:\Users\<USER_NAME>\Downloads</directories>
+1. Restart the Wazuh agent to apply the configuration changes:
+
+      Restart-Service -Name wazuh
+
+
+## DHCP Server
+# Attack simulation
+## Enumeration
 
 ![image](https://user-images.githubusercontent.com/70959569/234084702-147402af-f1ca-44fd-80f3-120c40018ca5.png)
 ![image](https://user-images.githubusercontent.com/70959569/234084735-d35f356a-273c-41dc-847e-72dba5c01dc0.png)
@@ -70,66 +358,66 @@ You may team with up to one other student on this project and it is expected tha
 
 # Sources
 ## Threat Actor: APT43 
-- https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report 
-- https://attack.mitre.org/groups/G0094/ 
-- https://blog.alyac.co.kr/2234 
-- https://www.cybereason.com/blog/research/back-to-the-future-inside-the-kimsuky-kgh-spyware-suite
-- https://www.malwarebytes.com/blog/threat-intelligence/2021/06/kimsuky-apt-continues-to-target-south-korean-government-using-appleseed-backdoor
-- https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-301a
-- https://www.netscout.com/blog/asert/stolen-pencil-campaign-targets-academia
-- https://global.ahnlab.com/global/upload/download/techreport/[Analysis_Report]Operation%20Kabar%20Cobra.pdf 
-- https://blog.talosintelligence.com/kimsuky-abuses-blogs-delivers-malware/
-- https://www.virusbulletin.com/virusbulletin/2020/03/vb2019-paper-kimsuky-group-tracking-king-spearphishing/
-- https://securelist.com/the-kimsuky-operation-a-north-korean-apt/57915/
-- https://www.kali.org/tools/mimikatz/
-- https://www.liquidweb.com/kb/how-to-install-and-use-mimikatz/
+1. https://mandiant.widen.net/s/zvmfw5fnjs/apt43-report 
+1. https://attack.mitre.org/groups/G0094/ 
+1. https://blog.alyac.co.kr/2234 
+1. https://www.cybereason.com/blog/research/back-to-the-future-inside-the-kimsuky-kgh-spyware-suite
+1. https://www.malwarebytes.com/blog/threat-intelligence/2021/06/kimsuky-apt-continues-to-target-south-korean-government-using-appleseed-backdoor
+1. https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-301a
+1. https://www.netscout.com/blog/asert/stolen-pencil-campaign-targets-academia
+1. https://global.ahnlab.com/global/upload/download/techreport/[Analysis_Report]Operation%20Kabar%20Cobra.pdf 
+1. https://blog.talosintelligence.com/kimsuky-abuses-blogs-delivers-malware/
+1. https://www.virusbulletin.com/virusbulletin/2020/03/vb2019-paper-kimsuky-group-tracking-king-spearphishing/
+1. https://securelist.com/the-kimsuky-operation-a-north-korean-apt/57915/
+1. https://www.kali.org/tools/mimikatz/
+1. https://www.liquidweb.com/kb/how-to-install-and-use-mimikatz/
 
 ## Wazuh info source:
-- https://documentation.wazuh.com/current/user-manual/index.html 
-- https://wazuh.com/blog/how-to-integrate-yara-with-wazuh/
-- https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/fim-yara.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html
-- https://github.com/Yara-Rules/rules
-- https://github.com/Yara-Rules/rules/tree/master/exploit_kits
-- https://github.com/Yara-Rules/rules/tree/master/malware 
-- https://github.com/Yara-Rules/rules/blob/master/malware/MALW_BackdoorSSH.yar
-- https://github.com/Yara-Rules/rules/blob/master/malware/MALW_Lateral_Movement.yar
-- https://github.com/Yara-Rules/rules/blob/master/malware/RAT_Gh0st.yar
-- https://github.com/Yara-Rules/rules/blob/master/malware/MALW_Miscelanea.yar
-- https://github.com/Yara-Rules/rules/blob/master/malware/MALW_kirbi_mimikatz.yar
-- https://github.com/Neo23x0/yarGen
-- https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/how-to-collect-wlogs.html
-- https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/fim-configuration.html
-- https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/fim-configuration.html#configuring-reporting-new-files
-- https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/index.html
-- https://documentation.wazuh.com/current/user-manual/capabilities/system-calls-monitoring/audit-configuration.html
-- https://documentation.wazuh.com/current/user-manual/capabilities/command-monitoring/command-configuration.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/audit-commands-run-by-user.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/poc-detect-trojan.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/poc-detect-trojan.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids-suricata.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/detect-unauthorized-processes-netcat.html
-- https://documentation.wazuh.com/current/proof-of-concept-guide/poc-file-integrity-monitoring.html
-- https://documentation.wazuh.com/current/user-manual/ruleset/index.html
-- https://github.com/wazuh/wazuh/tree/4.4/ruleset
+1. https://documentation.wazuh.com/current/user-manual/index.html 
+1. https://wazuh.com/blog/how-to-integrate-yara-with-wazuh/
+1. https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/fim-yara.html
+1. https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html
+1. https://github.com/Yara-Rules/rules
+1. https://github.com/Yara-Rules/rules/tree/master/exploit_kits
+1. https://github.com/Yara-Rules/rules/tree/master/malware 
+1. https://github.com/Yara-Rules/rules/blob/master/malware/MALW_BackdoorSSH.yar
+1. https://github.com/Yara-Rules/rules/blob/master/malware/MALW_Lateral_Movement.yar
+1. https://github.com/Yara-Rules/rules/blob/master/malware/RAT_Gh0st.yar
+1. https://github.com/Yara-Rules/rules/blob/master/malware/MALW_Miscelanea.yar
+1. https://github.com/Yara-Rules/rules/blob/master/malware/MALW_kirbi_mimikatz.yar
+1. https://github.com/Neo23x0/yarGen
+1. https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/how-to-collect-wlogs.html
+1. https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/fim-configuration.html
+1. https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/fim-configuration.html#configuring-reporting-new-files
+1. https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/index.html
+1. https://documentation.wazuh.com/current/user-manual/capabilities/system-calls-monitoring/audit-configuration.html
+1. https://documentation.wazuh.com/current/user-manual/capabilities/command-monitoring/command-configuration.html
+1. https://documentation.wazuh.com/current/proof-of-concept-guide/audit-commands-run-by-user.html
+1. https://documentation.wazuh.com/current/proof-of-concept-guide/poc-detect-trojan.html
+1. https://documentation.wazuh.com/current/proof-of-concept-guide/poc-detect-trojan.html
+1. https://documentation.wazuh.com/current/proof-of-concept-guide/integrate-network-ids-suricata.html
+1. https://documentation.wazuh.com/current/proof-of-concept-guide/detect-unauthorized-processes-netcat.html
+1. https://documentation.wazuh.com/current/proof-of-concept-guide/poc-file-integrity-monitoring.html
+1. https://documentation.wazuh.com/current/user-manual/ruleset/index.html
+1. https://github.com/wazuh/wazuh/tree/4.4/ruleset
 
 
 ## payloads
-- https://github.com/gentilkiwi/mimikatz/releases
-   - https://book.hacktricks.xyz/windows-hardening/stealing-credentials
-   - https://cheats.philkeeble.com/active-directory/mimikatz
-- https://github.com/g0tmi1k/msfpc/tree/8007ef2142e43dc5e97edf84f40ac012f94a3e8f
-- https://github.com/quasar/Quasar 
-- https://github.com/GiacomoLaw/Keylogger
-- https://github.com/UBoat-Botnet/UBoat
+1. https://github.com/gentilkiwi/mimikatz/releases
+1. https://book.hacktricks.xyz/windows-hardening/stealing-credentials
+1. https://cheats.philkeeble.com/active-directory/mimikatz
+1. https://github.com/g0tmi1k/msfpc/tree/8007ef2142e43dc5e97edf84f40ac012f94a3e8f
+1. https://github.com/quasar/Quasar 
+1. https://github.com/GiacomoLaw/Keylogger
+1. https://github.com/UBoat-Botnet/UBoat
 
 ## DHCP server changes
-- https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
-- https://itsfoss.com/install-xfce-desktop-xubuntu/
-- https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/networking_guide/sec-configuring_a_multihomed_dhcp_server
-- https://ubuntu.com/server/docs/network-dhcp
-- https://help.ubuntu.com/community/isc-dhcp-server?_ga=2.44141857.406777474.1682005490-1166046634.1677778999
-- https://ubuntu.com/server/docs/network-dhcp
-- https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
-- https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
-- https://unix.stackexchange.com/questions/33376/debian-dhcpd-no-subnet-declaration-for-eth0
+1. https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
+1. https://itsfoss.com/install-xfce-desktop-xubuntu/
+1. https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/7/html/networking_guide/sec-configuring_a_multihomed_dhcp_server
+1. https://ubuntu.com/server/docs/network-dhcp
+1. https://help.ubuntu.com/community/isc-dhcp-server?_ga=2.44141857.406777474.1682005490-1166046634.1677778999
+1. https://ubuntu.com/server/docs/network-dhcp
+1. https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
+1. https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
+1. https://unix.stackexchange.com/questions/33376/debian-dhcpd-no-subnet-declaration-for-eth0
