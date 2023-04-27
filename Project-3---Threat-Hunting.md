@@ -377,15 +377,6 @@ You may team with up to one other student on this project and it is expected tha
 1. https://wazuh.com/blog/how-to-integrate-yara-with-wazuh/
 1. https://documentation.wazuh.com/current/user-manual/capabilities/malware-detection/fim-yara.html
 1. https://documentation.wazuh.com/current/proof-of-concept-guide/detect-malware-yara-integration.html
-1. https://github.com/Yara-Rules/rules
-1. https://github.com/Yara-Rules/rules/tree/master/exploit_kits
-1. https://github.com/Yara-Rules/rules/tree/master/malware 
-1. https://github.com/Yara-Rules/rules/blob/master/malware/MALW_BackdoorSSH.yar
-1. https://github.com/Yara-Rules/rules/blob/master/malware/MALW_Lateral_Movement.yar
-1. https://github.com/Yara-Rules/rules/blob/master/malware/RAT_Gh0st.yar
-1. https://github.com/Yara-Rules/rules/blob/master/malware/MALW_Miscelanea.yar
-1. https://github.com/Yara-Rules/rules/blob/master/malware/MALW_kirbi_mimikatz.yar
-1. https://github.com/Neo23x0/yarGen
 1. https://documentation.wazuh.com/current/user-manual/capabilities/log-data-collection/how-to-collect-wlogs.html
 1. https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/fim-configuration.html
 1. https://documentation.wazuh.com/current/user-manual/capabilities/file-integrity/fim-configuration.html#configuring-reporting-new-files
