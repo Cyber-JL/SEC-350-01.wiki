@@ -576,10 +576,6 @@ You may team with up to one other student on this project and it is expected tha
 
 - For linux/windows/mac download from this linked [git](https://github.com/GiacomoLaw/Keylogger) page
 
-#### Silver c2
-
-- Download from this [git](https://github.com/BishopFox/sliver/wiki) page
-
 
 # Attack simulation
 ## Enumeration
@@ -637,7 +633,7 @@ You may team with up to one other student on this project and it is expected tha
 1. https://github.com/g0tmi1k/msfpc/tree/8007ef2142e43dc5e97edf84f40ac012f94a3e8f
 1. https://github.com/quasar/Quasar 
 1. https://github.com/GiacomoLaw/Keylogger
-1. https://github.com/BishopFox/sliver/wiki
+
 
 ## DHCP server changes
 1. https://phoenixnap.com/kb/how-to-install-a-gui-on-ubuntu
