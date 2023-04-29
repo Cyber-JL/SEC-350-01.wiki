@@ -561,6 +561,26 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/234962501-69f86f30-1234-44b5-a88c-59955a9482a4.png)
 ![image](https://user-images.githubusercontent.com/70959569/234962616-9c2c520a-3eda-4bf6-8d30-c1addddc8397.png)
 
+## Kali Attack Box
+### Download payloads and tools
+#### MSFvenom Payload Creator
+- To download run the following:
+
+       apt install -y msfpc
+
+#### QuasarRAT
+
+- from [git](https://github.com/quasar/Quasar/releases) page download the latest stable release. This will be deployed on a windows box
+
+#### Keylogger
+
+- For linux/windows/mac download from this linked [git](https://github.com/GiacomoLaw/Keylogger) page
+
+#### UBoat Botnet
+
+- Download from this [git](https://github.com/UBoat-Botnet/UBoat/releases) page
+
+
 # Attack simulation
 ## Enumeration
 
