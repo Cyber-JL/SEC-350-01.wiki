@@ -568,14 +568,11 @@ You may team with up to one other student on this project and it is expected tha
 
        apt install -y msfpc
 
-#### QuasarRAT
+#### linuxdownlaod.sh
+![image](https://user-images.githubusercontent.com/70959569/235317457-f06c76b4-21a2-4ceb-9b23-cd6267ff01e4.png)
 
-- from [git](https://github.com/quasar/Quasar/releases) page download the latest stable release. This will be deployed on a windows box
-
-#### Keylogger
-
-- For linux/windows/mac download from this linked [git](https://github.com/GiacomoLaw/Keylogger) page
-
+#### windowsdownload.ps1
+![image](https://user-images.githubusercontent.com/70959569/235317392-4d3a6aa3-2981-42d1-932a-bf1537386d78.png)
 
 # Attack simulation
 ## Enumeration
