@@ -554,8 +554,11 @@ You may team with up to one other student on this project and it is expected tha
 
 
 ## DHCP Server
+### DHCP server netplan config
 ![image](https://user-images.githubusercontent.com/70959569/234961908-b71cf42c-b43d-4861-8ccd-107e82cc8d96.png)
+### DHCP server config
 ![image](https://user-images.githubusercontent.com/70959569/234962017-c3d61815-24f3-4c6a-b195-c46f3531bae9.png)
+### DHCP server network adapters
 ![image](https://user-images.githubusercontent.com/70959569/234962314-3a67258f-d1b1-4f4f-9e30-c85569b33a81.png)
 ![image](https://user-images.githubusercontent.com/70959569/234962367-0947ddfb-eeea-43e0-8382-90f3f6b76726.png)
 ![image](https://user-images.githubusercontent.com/70959569/234962409-ba20d9ec-eed3-4b1e-9517-58ecab4b1e20.png)
@@ -563,8 +566,8 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/234962501-69f86f30-1234-44b5-a88c-59955a9482a4.png)
 ![image](https://user-images.githubusercontent.com/70959569/234962616-9c2c520a-3eda-4bf6-8d30-c1addddc8397.png)
 
-### Kali Attack Box
-#### Villain
+## Kali Attack Box
+### Villain
 - To download run the following:
 
        git clone https://github.com/t3l3machus/Villain
@@ -574,35 +577,35 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/234121786-1cea600f-d1c7-4246-95e1-e51ab492780e.png)
 ![image](https://user-images.githubusercontent.com/70959569/234121828-ea21b66c-53e9-430b-acf4-48dc67988d8b.png)
 
-#### payload.sh
+### payload.sh
 ![image](https://user-images.githubusercontent.com/70959569/235371650-9e8c7778-a8d3-40cd-b5f6-1fea91e5cc29.png)
 
-#### nginx.sh
+### nginx.sh
 ![image](https://user-images.githubusercontent.com/70959569/235371348-e3ca3196-379d-4a8c-b2f1-3cf40d63b038.png)
 
-#### windowsdownload.ps1
+### windowsdownload.ps1
 ![image](https://user-images.githubusercontent.com/70959569/235371319-4fb125a1-3540-4e7f-815e-f059afd6d7f2.png)
 
 ***
 
 # Attack simulation
-## Nginx
+## Target 1: Nginx
 ### Enumeration
+#### Nmap scan results
 ![image](https://user-images.githubusercontent.com/70959569/234084702-147402af-f1ca-44fd-80f3-120c40018ca5.png)
 
 ![image](https://user-images.githubusercontent.com/70959569/234084735-d35f356a-273c-41dc-847e-72dba5c01dc0.png)
-
+#### Target User password cracking
 ![image](https://user-images.githubusercontent.com/70959569/235318599-b99a9e32-e10e-470e-bbe0-f7a5a9ea8886.png)
 
 ![image](https://user-images.githubusercontent.com/70959569/235318654-d970057a-a4bf-42be-9d6f-2ebfa83d324d.png)
 
-![image](https://user-images.githubusercontent.com/70959569/235368827-7aeed8c1-8351-40a8-85b1-81e99f863f2e.png)
-
 ### Backdoor
+- Note there is use of both Villain and Metasploit as a backdoor throught the attack this will be indicated.
+#### Villian backdoor creating
 ![image](https://user-images.githubusercontent.com/70959569/235366109-f0f7052c-4a7a-4cf2-8d4b-1707d36d13f9.png)
-
+#### ssh to target to deploy backdoor
 ![image](https://user-images.githubusercontent.com/70959569/235366124-08490c81-38d0-4b41-b44b-94ddc34f71bf.png)
-
 ![image](https://user-images.githubusercontent.com/70959569/235366136-8272a15c-7492-4392-9b29-70bee0defec7.png)
 
 ### Payload upload
@@ -610,80 +613,73 @@ You may team with up to one other student on this project and it is expected tha
 
 ![image](https://user-images.githubusercontent.com/70959569/235368843-9208c41c-6f41-4f8c-9d4d-587cb3410eb2.png)
 
-
 ### Shell 
+#### verification of payload delivery and changing execution permissions
 ![image](https://user-images.githubusercontent.com/70959569/235366355-5762fcad-93f5-4f6e-a7bd-664f334d3154.png)
-
+#### execution of linuxdownload.sh
 ![image](https://user-images.githubusercontent.com/70959569/235366379-bce79fec-769f-4bde-953b-dd23fe8053c4.png)
-
+#### execution of payload2.py
 ![image](https://user-images.githubusercontent.com/70959569/235366453-1c719478-af5f-4c34-a1ed-63877446e507.png)
-
 ![image](https://user-images.githubusercontent.com/70959569/235366838-a1d0d252-68f7-449f-a21e-0855e9e1d421.png)
-
+#### creation of metasploit backdoor
+![image](https://user-images.githubusercontent.com/70959569/235368827-7aeed8c1-8351-40a8-85b1-81e99f863f2e.png)
+#### execution privilege change and execution of metasploit backdoor on target
 ![image](https://user-images.githubusercontent.com/70959569/235368880-efaa6b0f-6bf3-4bb4-a6bd-93447a86d81e.png)
-
+#### Access through metasploit backdoor
 ![image](https://user-images.githubusercontent.com/70959569/235368890-68b0861a-942b-47b0-8992-0f2be8313da5.png)
-
 ![image](https://user-images.githubusercontent.com/70959569/235369468-66c47850-9dbf-4b87-9202-fa1073dc97dd.png)
-
+#### tarnsfer nginx.sh
 ![image](https://user-images.githubusercontent.com/70959569/235369507-c63b989d-6283-4597-aa7d-ddd718fd21b8.png)
-
+#### change nginx.sh execution privilage and execution
 ![image](https://user-images.githubusercontent.com/70959569/235370301-54f56f0c-402c-4417-8924-7c4a1e7f40d9.png)
-
 ![image](https://user-images.githubusercontent.com/70959569/235370306-a9fc28a4-8321-40f5-8c4b-fe0171f7976f.png)
 
 ### Privilage escalation
-
+#### looking for root user
 ![image](https://user-images.githubusercontent.com/70959569/235373461-22d598a5-dab1-41dd-ab51-cae96c7765ee.png)
-
+#### password cracking root user
 ![image](https://user-images.githubusercontent.com/70959569/235373652-dc9b5032-0516-4515-bbcc-11c3ceb2d3b5.png)
-
+#### escalating privilage to root user
 ![image](https://user-images.githubusercontent.com/70959569/235373668-b2af85dd-6c2f-4c99-9141-fc0a9b787f82.png)
-
+#### looking for target to laterally move to wsk01
 ![image](https://user-images.githubusercontent.com/70959569/235373734-c30b860d-2659-4c94-8681-ad71c003dc72.png)
-
 ![image](https://user-images.githubusercontent.com/70959569/235373836-c21bd0f7-755e-40f6-a123-235ddb2814d2.png)
 
 ### Lateral Movement
-- Edg01
-
+- Edg01 through metasploit backdoor via nginx01
+#### login to firewall
 ![image](https://user-images.githubusercontent.com/70959569/235376009-8d5708df-7634-4b5f-9fc5-1d50611d9b75.png)
-
-![image](https://user-images.githubusercontent.com/70959569/235374079-16f91a0a-a9bb-43ed-a5c2-4dc99551de39.png)
-
+#### looking at firewall rules to see if changes need to be made continue attack
 ![image](https://user-images.githubusercontent.com/70959569/235375787-f2888191-07ac-4569-bd03-a9ebaf92a201.png)
-
-![image](https://user-images.githubusercontent.com/70959569/235375908-61668462-d8f8-4980-a4c3-6d993ae35661.png)
-
 ![image](https://user-images.githubusercontent.com/70959569/235375919-e122c787-2ce8-4ede-9801-b6c5c70a0fff.png)
-
+#### creation and editing of rules to allow ssh and rdp from DMZ to LAN
+![image](https://user-images.githubusercontent.com/70959569/235375908-61668462-d8f8-4980-a4c3-6d993ae35661.png)
 ![image](https://user-images.githubusercontent.com/70959569/235376742-8278ae8a-7026-4976-9f3b-1b7ae35199b6.png)
 
-- Wsk01
-
-
-## Wsk01
+## Target 2: Wsk01
 ### shell
+#### Using scp to transfer file to enable backdoor to wsk01
 ![image](https://user-images.githubusercontent.com/70959569/235376353-41792f5d-6707-4b26-84a4-3e385e8ce49a.png)
-
+#### running powershell as admin and executing backdoor
 ![image](https://user-images.githubusercontent.com/70959569/235376791-620187f4-a220-4e9f-91ca-9a646a6059e4.png)
-
-![image](https://user-images.githubusercontent.com/70959569/235374569-55cb9fd0-3ae1-4517-85b7-fc31e49ff487.png)
-
+#### checking anti-virus 
 ![image](https://user-images.githubusercontent.com/70959569/235375298-1aba4a08-dff7-46bf-a210-1c74d81d9ff9.png)
-
+#### disabling anti-virus to allow malicious code execution
 ![image](https://user-images.githubusercontent.com/70959569/235375436-3d8bc838-c355-4d96-a211-3e2970c7ab63.png)
 
 ### Paylaod
+#### uploading payload through backdoor to wsk01
 ![image](https://user-images.githubusercontent.com/70959569/235376939-c9f553e5-6efb-4bf6-bca4-04ab6f7dcf56.png)
+#### changing of execution policy and execution of payload
 ![image](https://user-images.githubusercontent.com/70959569/235377440-6f44a614-be18-4e96-87b8-d3ab2c475c21.png)
 ![image](https://user-images.githubusercontent.com/70959569/235377446-db23f4a6-8e40-4610-8f05-b8968dc5b86c.png)
 ![image](https://user-images.githubusercontent.com/70959569/235377478-330cffcc-96d1-4162-8379-95813e2437a2.png)
 
-### RDP in
+### RDP in to execute Quasar
 ![image](https://user-images.githubusercontent.com/70959569/235377911-2ef369b6-75fc-4abb-a8b8-c91840753d2e.png)
 
 ### RAT
+#### execution and setup of Quasar
 ![image](https://user-images.githubusercontent.com/70959569/235377965-3c31a03b-5063-400e-b20c-75d2cbe764f9.png)
 ![image](https://user-images.githubusercontent.com/70959569/235378015-751f584b-bd29-47aa-a72b-4f2972758ebf.png)
 ![image](https://user-images.githubusercontent.com/70959569/235378101-a5d8b9b4-dd7f-4460-a134-8a52a3e013a0.png)
