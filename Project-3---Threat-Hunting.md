@@ -542,14 +542,16 @@ You may team with up to one other student on this project and it is expected tha
        </localfile>
 
 ### Windows Agnet
-1.  In `C:\Program Files (x86)\ossec-agent\ossec.conf` add the following:
-
-       # Monitor running Windows processes
+1. In `C:\Program Files (x86)\ossec-agent\ossec.conf` add the following:
+       
+       # monitor windows commands
        <localfile>
-           <log_format>full_command</log_format>
-           <command>tasklist</command>
-          <frequency>120</frequency>
+         <log_format>full_command</log_format>
+         <command>tasklist</command>
+         <frequency>120</frequency>
        </localfile>
+
+
 
 ## DHCP Server
 ![image](https://user-images.githubusercontent.com/70959569/234961908-b71cf42c-b43d-4861-8ccd-107e82cc8d96.png)
