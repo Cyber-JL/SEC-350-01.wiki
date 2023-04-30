@@ -584,34 +584,109 @@ You may team with up to one other student on this project and it is expected tha
 ***
 
 # Attack simulation
-## Enumeration
+## Nginx
+### Enumeration
 ![image](https://user-images.githubusercontent.com/70959569/234084702-147402af-f1ca-44fd-80f3-120c40018ca5.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/234084735-d35f356a-273c-41dc-847e-72dba5c01dc0.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235318599-b99a9e32-e10e-470e-bbe0-f7a5a9ea8886.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235318654-d970057a-a4bf-42be-9d6f-2ebfa83d324d.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235368827-7aeed8c1-8351-40a8-85b1-81e99f863f2e.png)
 
 ### Backdoor
 ![image](https://user-images.githubusercontent.com/70959569/235366109-f0f7052c-4a7a-4cf2-8d4b-1707d36d13f9.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235366124-08490c81-38d0-4b41-b44b-94ddc34f71bf.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235366136-8272a15c-7492-4392-9b29-70bee0defec7.png)
 
 ### Payload upload
 ![image](https://user-images.githubusercontent.com/70959569/235366283-344a4db0-3d60-4de6-9bce-d4ffab13ef79.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235368843-9208c41c-6f41-4f8c-9d4d-587cb3410eb2.png)
 
 
 ### Shell 
 ![image](https://user-images.githubusercontent.com/70959569/235366355-5762fcad-93f5-4f6e-a7bd-664f334d3154.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235366379-bce79fec-769f-4bde-953b-dd23fe8053c4.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235366453-1c719478-af5f-4c34-a1ed-63877446e507.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235366838-a1d0d252-68f7-449f-a21e-0855e9e1d421.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235368880-efaa6b0f-6bf3-4bb4-a6bd-93447a86d81e.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235368890-68b0861a-942b-47b0-8992-0f2be8313da5.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235369468-66c47850-9dbf-4b87-9202-fa1073dc97dd.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235369507-c63b989d-6283-4597-aa7d-ddd718fd21b8.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235370301-54f56f0c-402c-4417-8924-7c4a1e7f40d9.png)
+
 ![image](https://user-images.githubusercontent.com/70959569/235370306-a9fc28a4-8321-40f5-8c4b-fe0171f7976f.png)
+
+### Privilage escalation
+
+![image](https://user-images.githubusercontent.com/70959569/235373461-22d598a5-dab1-41dd-ab51-cae96c7765ee.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235373652-dc9b5032-0516-4515-bbcc-11c3ceb2d3b5.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235373668-b2af85dd-6c2f-4c99-9141-fc0a9b787f82.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235373734-c30b860d-2659-4c94-8681-ad71c003dc72.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235373836-c21bd0f7-755e-40f6-a123-235ddb2814d2.png)
+
+### Lateral Movement
+- Edg01
+
+![image](https://user-images.githubusercontent.com/70959569/235376009-8d5708df-7634-4b5f-9fc5-1d50611d9b75.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235374079-16f91a0a-a9bb-43ed-a5c2-4dc99551de39.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235375787-f2888191-07ac-4569-bd03-a9ebaf92a201.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235375908-61668462-d8f8-4980-a4c3-6d993ae35661.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235375919-e122c787-2ce8-4ede-9801-b6c5c70a0fff.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235376742-8278ae8a-7026-4976-9f3b-1b7ae35199b6.png)
+
+- Wsk01
+
+
+## Wsk01
+### shell
+![image](https://user-images.githubusercontent.com/70959569/235376353-41792f5d-6707-4b26-84a4-3e385e8ce49a.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235376791-620187f4-a220-4e9f-91ca-9a646a6059e4.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235374569-55cb9fd0-3ae1-4517-85b7-fc31e49ff487.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235375298-1aba4a08-dff7-46bf-a210-1c74d81d9ff9.png)
+
+![image](https://user-images.githubusercontent.com/70959569/235375436-3d8bc838-c355-4d96-a211-3e2970c7ab63.png)
+
+### Paylaod
+![image](https://user-images.githubusercontent.com/70959569/235376939-c9f553e5-6efb-4bf6-bca4-04ab6f7dcf56.png)
+![image](https://user-images.githubusercontent.com/70959569/235377440-6f44a614-be18-4e96-87b8-d3ab2c475c21.png)
+![image](https://user-images.githubusercontent.com/70959569/235377446-db23f4a6-8e40-4610-8f05-b8968dc5b86c.png)
+![image](https://user-images.githubusercontent.com/70959569/235377478-330cffcc-96d1-4162-8379-95813e2437a2.png)
+
+### RDP in
+![image](https://user-images.githubusercontent.com/70959569/235377911-2ef369b6-75fc-4abb-a8b8-c91840753d2e.png)
+
+### RAT
+![image](https://user-images.githubusercontent.com/70959569/235377965-3c31a03b-5063-400e-b20c-75d2cbe764f9.png)
+![image](https://user-images.githubusercontent.com/70959569/235378015-751f584b-bd29-47aa-a72b-4f2972758ebf.png)
+![image](https://user-images.githubusercontent.com/70959569/235378101-a5d8b9b4-dd7f-4460-a134-8a52a3e013a0.png)
+![image](https://user-images.githubusercontent.com/70959569/235378180-55c35f00-71f4-46f7-ae2a-04cf1132a7a8.png)
+
 
 # Sources
 ## Threat Actor: APT43 
