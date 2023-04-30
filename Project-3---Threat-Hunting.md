@@ -685,6 +685,12 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/235378101-a5d8b9b4-dd7f-4460-a134-8a52a3e013a0.png)
 ![image](https://user-images.githubusercontent.com/70959569/235378180-55c35f00-71f4-46f7-ae2a-04cf1132a7a8.png)
 
+### Metasploit and Mimikatz collection and exfil
+#### Metasploit
+#### Mimikatz
+
+
+***
 
 # Sources
 ## Threat Actor: APT43 
@@ -740,3 +746,10 @@ You may team with up to one other student on this project and it is expected tha
 1. https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
 1. https://askubuntu.com/questions/601882/how-to-setup-multi-dhcp-server
 1. https://unix.stackexchange.com/questions/33376/debian-dhcpd-no-subnet-declaration-for-eth0
+
+## Metasploit
+1. https://www.offsec.com/metasploit-unleashed/meterpreter-basics/
+
+## Eth-hack
+1. https://github.com/jude-lindale/SEC-335-01/wiki/Password-Cracking
+1. https://github.com/jude-lindale/SEC-335-01/wiki/Password-Guessing
