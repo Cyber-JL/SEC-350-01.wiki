@@ -561,8 +561,7 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/234962501-69f86f30-1234-44b5-a88c-59955a9482a4.png)
 ![image](https://user-images.githubusercontent.com/70959569/234962616-9c2c520a-3eda-4bf6-8d30-c1addddc8397.png)
 
-## Kali Attack Box
-### Download payloads and tools
+### Kali Attack Box
 #### Villain
 - To download run the following:
 
@@ -570,15 +569,27 @@ You may team with up to one other student on this project and it is expected tha
        cd ./Villain
        pip3 install -r requirements.txt
 
+![image](https://user-images.githubusercontent.com/70959569/234121786-1cea600f-d1c7-4246-95e1-e51ab492780e.png)
+![image](https://user-images.githubusercontent.com/70959569/234121828-ea21b66c-53e9-430b-acf4-48dc67988d8b.png)
+
 #### linuxdownlaod.sh
-![image](https://user-images.githubusercontent.com/70959569/235317457-f06c76b4-21a2-4ceb-9b23-cd6267ff01e4.png)
+![image](https://user-images.githubusercontent.com/70959569/235371665-ea3a47cc-ec4b-4784-a606-5927469034d2.png)
+
+#### payload2.sh
+![image](https://user-images.githubusercontent.com/70959569/235371650-9e8c7778-a8d3-40cd-b5f6-1fea91e5cc29.png)
+
+
+#### nginx.sh
+![image](https://user-images.githubusercontent.com/70959569/235371348-e3ca3196-379d-4a8c-b2f1-3cf40d63b038.png)
 
 #### windowsdownload.ps1
-![image](https://user-images.githubusercontent.com/70959569/235317392-4d3a6aa3-2981-42d1-932a-bf1537386d78.png)
+![image](https://user-images.githubusercontent.com/70959569/235371319-4fb125a1-3540-4e7f-815e-f059afd6d7f2.png)
+
+***
+
 
 # Attack simulation
 ## Enumeration
-
 ![image](https://user-images.githubusercontent.com/70959569/234084702-147402af-f1ca-44fd-80f3-120c40018ca5.png)
 ![image](https://user-images.githubusercontent.com/70959569/234084735-d35f356a-273c-41dc-847e-72dba5c01dc0.png)
 ![image](https://user-images.githubusercontent.com/70959569/235318599-b99a9e32-e10e-470e-bbe0-f7a5a9ea8886.png)
@@ -586,8 +597,6 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/235368827-7aeed8c1-8351-40a8-85b1-81e99f863f2e.png)
 
 ### Backdoor
-![image](https://user-images.githubusercontent.com/70959569/234121786-1cea600f-d1c7-4246-95e1-e51ab492780e.png)
-![image](https://user-images.githubusercontent.com/70959569/234121828-ea21b66c-53e9-430b-acf4-48dc67988d8b.png)
 ![image](https://user-images.githubusercontent.com/70959569/235366109-f0f7052c-4a7a-4cf2-8d4b-1707d36d13f9.png)
 ![image](https://user-images.githubusercontent.com/70959569/235366124-08490c81-38d0-4b41-b44b-94ddc34f71bf.png)
 ![image](https://user-images.githubusercontent.com/70959569/235366136-8272a15c-7492-4392-9b29-70bee0defec7.png)
