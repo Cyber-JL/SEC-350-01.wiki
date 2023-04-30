@@ -572,12 +572,8 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/234121786-1cea600f-d1c7-4246-95e1-e51ab492780e.png)
 ![image](https://user-images.githubusercontent.com/70959569/234121828-ea21b66c-53e9-430b-acf4-48dc67988d8b.png)
 
-#### linuxdownlaod.sh
-![image](https://user-images.githubusercontent.com/70959569/235371665-ea3a47cc-ec4b-4784-a606-5927469034d2.png)
-
-#### payload2.sh
+#### payload.sh
 ![image](https://user-images.githubusercontent.com/70959569/235371650-9e8c7778-a8d3-40cd-b5f6-1fea91e5cc29.png)
-
 
 #### nginx.sh
 ![image](https://user-images.githubusercontent.com/70959569/235371348-e3ca3196-379d-4a8c-b2f1-3cf40d63b038.png)
@@ -586,7 +582,6 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/235371319-4fb125a1-3540-4e7f-815e-f059afd6d7f2.png)
 
 ***
-
 
 # Attack simulation
 ## Enumeration
@@ -617,13 +612,6 @@ You may team with up to one other student on this project and it is expected tha
 ![image](https://user-images.githubusercontent.com/70959569/235369507-c63b989d-6283-4597-aa7d-ddd718fd21b8.png)
 ![image](https://user-images.githubusercontent.com/70959569/235370301-54f56f0c-402c-4417-8924-7c4a1e7f40d9.png)
 ![image](https://user-images.githubusercontent.com/70959569/235370306-a9fc28a4-8321-40f5-8c4b-fe0171f7976f.png)
-![image](https://user-images.githubusercontent.com/70959569/235370320-5d0ded46-3090-4e91-9bdc-3c2de295a2d8.png)
-![image](https://user-images.githubusercontent.com/70959569/235370501-b5e24f61-d9fb-4d73-a2e0-df92179fe35f.png)
-![image](https://user-images.githubusercontent.com/70959569/235370718-09673b1a-c462-4cc0-8760-bd6c49b5ec7d.png)
-![image](https://user-images.githubusercontent.com/70959569/235370743-97b6f991-b51b-442f-bce4-8deb7575de92.png)
-
-
-
 
 # Sources
 ## Threat Actor: APT43 
@@ -667,7 +655,6 @@ You may team with up to one other student on this project and it is expected tha
 1. https://cheats.philkeeble.com/active-directory/mimikatz
 1. https://github.com/t3l3machus/Villain
 1. https://github.com/quasar/Quasar 
-1. https://github.com/GiacomoLaw/Keylogger
 
 
 ## DHCP server changes
