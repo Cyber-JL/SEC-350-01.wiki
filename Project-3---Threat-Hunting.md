@@ -725,8 +725,9 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 ##### log clearing
 ![2023-04-30 22_12_37-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391830-8b8576eb-272e-4ca5-8fe7-0827d5e37ff4.png)
 
-## Simulated Threat Hunt
+## Simulated Threat Hunt 
 ### Nginx Logs
+[logs from endpoints](https://github.com/jude-lindale/SEC-350-01/tree/main/threat_hunt_logs)
 
 #### NMAP scan log results
 ![image](https://user-images.githubusercontent.com/70959569/235396612-4722d2af-34c2-45d4-bb45-43d07d93e445.png)
