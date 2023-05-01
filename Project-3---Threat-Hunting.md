@@ -1,14 +1,4 @@
 # SEC350 - Project 3 - Threat Hunting
-## Project Description
-In this last project, you are going to investigate a threat actor and dive deeply into their typical [TTPs](https://csrc.nist.gov/glossary/term/Tactics_Techniques_and_Procedures).  [Mitre ATT&CK](https://attack.mitre.org/groups/) is a good place to start but not all groups are represented there.  Here's an example of a threat actor ([Vice Society - DEV0832](https://www.microsoft.com/en-us/security/blog/2022/10/25/dev-0832-vice-society-opportunistic-ransomware-campaigns-impacting-us-education-sector/)) who is of particular concern to the education sector that is tracked by Microsoft but not yet by Mitre:  
-
-Your job is to develop the telemetry, searches, queries that will allow you to confirm or deny the presence of this threat actor and find those indicators of compromise (IoC) associated with your threat actor.  In this exercise you will wear two hats.  The first should be the analyst that models attacker behavior such as the use of VHDs or ISO files in the course of phishing attacks and the other hat is the cyber security engineer who is developing the detection controls necessary to flag this activity.
-
-This project is open ended in that you can choose to augment your existing wazuh based infrastructure with new tools and feeds such as Sysmon, Snort, Zeek or you can deploy entirely new services such as fleetdm/osquery, Velociraptor and many others.  You are also free to develop this project in your current virtual environment, on VMWare workstation or in the cloud.  You can use Wazuh or any other SIEM related technology.
-
-Investigate a threat actor's TTPs.  For instance, Vice Society uses powershell living off the land techniques, creates hidden shares, and uses a particular file extension when encrypting files.  Mimic this behavior using bening executables and see if you can flag this activity.
-
-
 ## Deliverable 1 - A video demonstration where you 
 - Create the conditions that generate the telemetry that are associated with at least three of your TTPs.  This could be logs, active processes, strange use of powershell, files, callouts to specific IPs or DNS ,hashes etc…(5 points)
 - Use your chosen detection tools to identify the host, process, file or activity that flags activity by your chosen threat actor.  Dashboards in wazuh or your selected SIEM are encouraged, alternatively, canned queries with your conditions are fine too.
@@ -553,8 +543,10 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 ## DHCP Server
 ### DHCP server netplan config
 ![image](https://user-images.githubusercontent.com/70959569/234961908-b71cf42c-b43d-4861-8ccd-107e82cc8d96.png)
+
 ### DHCP server config
 ![image](https://user-images.githubusercontent.com/70959569/234962017-c3d61815-24f3-4c6a-b195-c46f3531bae9.png)
+
 ### DHCP server network adapters
 ![image](https://user-images.githubusercontent.com/70959569/234962314-3a67258f-d1b1-4f4f-9e30-c85569b33a81.png)
 ![image](https://user-images.githubusercontent.com/70959569/234962367-0947ddfb-eeea-43e0-8382-90f3f6b76726.png)
@@ -592,6 +584,7 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 ![image](https://user-images.githubusercontent.com/70959569/234084702-147402af-f1ca-44fd-80f3-120c40018ca5.png)
 
 ![image](https://user-images.githubusercontent.com/70959569/234084735-d35f356a-273c-41dc-847e-72dba5c01dc0.png)
+
 #### Target User password cracking
 ![image](https://user-images.githubusercontent.com/70959569/235318599-b99a9e32-e10e-470e-bbe0-f7a5a9ea8886.png)
 
@@ -601,6 +594,7 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 - Note there is use of both Villain and Metasploit as a backdoor throught the attack this will be indicated.
 #### Villian backdoor creating
 ![image](https://user-images.githubusercontent.com/70959569/235366109-f0f7052c-4a7a-4cf2-8d4b-1707d36d13f9.png)
+
 #### ssh to target to deploy backdoor
 ![image](https://user-images.githubusercontent.com/70959569/235366124-08490c81-38d0-4b41-b44b-94ddc34f71bf.png)
 ![image](https://user-images.githubusercontent.com/70959569/235366136-8272a15c-7492-4392-9b29-70bee0defec7.png)
@@ -613,22 +607,29 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 ### Shell 
 #### verification of payload delivery and changing execution permissions
 ![image](https://user-images.githubusercontent.com/70959569/235366355-5762fcad-93f5-4f6e-a7bd-664f334d3154.png)
+
 #### execution of linuxdownload.sh
 ![image](https://user-images.githubusercontent.com/70959569/235366379-bce79fec-769f-4bde-953b-dd23fe8053c4.png)
+
 #### execution of payload2.py
 ![image](https://user-images.githubusercontent.com/70959569/235366453-1c719478-af5f-4c34-a1ed-63877446e507.png)
 ![image](https://user-images.githubusercontent.com/70959569/235366838-a1d0d252-68f7-449f-a21e-0855e9e1d421.png)
+
 #### creation of metasploit backdoor
 ![image](https://user-images.githubusercontent.com/70959569/235368827-7aeed8c1-8351-40a8-85b1-81e99f863f2e.png)
+
 #### execution privilege change and execution of metasploit backdoor on target
 ![image](https://user-images.githubusercontent.com/70959569/235368880-efaa6b0f-6bf3-4bb4-a6bd-93447a86d81e.png)
+
 #### Access through metasploit backdoor
 ![2023-04-30 20_25_04-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391813-d5e87928-6b37-40cf-8830-34593f1a6ea3.png)
 ![2023-04-30 20_25_16-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391814-82e54eac-3b89-4095-9a08-5c2d94bc451a.png)
 ![image](https://user-images.githubusercontent.com/70959569/235368890-68b0861a-942b-47b0-8992-0f2be8313da5.png)
 ![image](https://user-images.githubusercontent.com/70959569/235369468-66c47850-9dbf-4b87-9202-fa1073dc97dd.png)
+
 #### tarnsfer nginx.sh
 ![image](https://user-images.githubusercontent.com/70959569/235369507-c63b989d-6283-4597-aa7d-ddd718fd21b8.png)
+
 #### change nginx.sh execution privilage and execution
 ![image](https://user-images.githubusercontent.com/70959569/235370301-54f56f0c-402c-4417-8924-7c4a1e7f40d9.png)
 ![image](https://user-images.githubusercontent.com/70959569/235370306-a9fc28a4-8321-40f5-8c4b-fe0171f7976f.png)
@@ -636,10 +637,13 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 ### Privilage escalation
 #### looking for root user
 ![image](https://user-images.githubusercontent.com/70959569/235373461-22d598a5-dab1-41dd-ab51-cae96c7765ee.png)
+
 #### password cracking root user
 ![image](https://user-images.githubusercontent.com/70959569/235373652-dc9b5032-0516-4515-bbcc-11c3ceb2d3b5.png)
+
 #### escalating privilage to root user
 ![image](https://user-images.githubusercontent.com/70959569/235373668-b2af85dd-6c2f-4c99-9141-fc0a9b787f82.png)
+
 #### looking for target to laterally move to wsk01
 ![image](https://user-images.githubusercontent.com/70959569/235373734-c30b860d-2659-4c94-8681-ad71c003dc72.png)
 ![image](https://user-images.githubusercontent.com/70959569/235373836-c21bd0f7-755e-40f6-a123-235ddb2814d2.png)
@@ -648,9 +652,11 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 - Edg01 through metasploit backdoor via nginx01
 #### login to firewall
 ![image](https://user-images.githubusercontent.com/70959569/235376009-8d5708df-7634-4b5f-9fc5-1d50611d9b75.png)
+
 #### looking at firewall rules to see if changes need to be made continue attack
 ![image](https://user-images.githubusercontent.com/70959569/235375787-f2888191-07ac-4569-bd03-a9ebaf92a201.png)
 ![image](https://user-images.githubusercontent.com/70959569/235375919-e122c787-2ce8-4ede-9801-b6c5c70a0fff.png)
+
 #### creation and editing of rules to allow ssh and rdp from DMZ to LAN
 ![image](https://user-images.githubusercontent.com/70959569/235375908-61668462-d8f8-4980-a4c3-6d993ae35661.png)
 ![image](https://user-images.githubusercontent.com/70959569/235376742-8278ae8a-7026-4976-9f3b-1b7ae35199b6.png)
@@ -659,16 +665,20 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 ### shell
 #### Using scp to transfer file to enable backdoor to wsk01
 ![image](https://user-images.githubusercontent.com/70959569/235376353-41792f5d-6707-4b26-84a4-3e385e8ce49a.png)
+
 #### running powershell as admin and executing backdoor
 ![image](https://user-images.githubusercontent.com/70959569/235376791-620187f4-a220-4e9f-91ca-9a646a6059e4.png)
+
 #### checking anti-virus 
 ![image](https://user-images.githubusercontent.com/70959569/235375298-1aba4a08-dff7-46bf-a210-1c74d81d9ff9.png)
+
 #### disabling anti-virus to allow malicious code execution
 ![image](https://user-images.githubusercontent.com/70959569/235375436-3d8bc838-c355-4d96-a211-3e2970c7ab63.png)
 
 ### Paylaod
 #### uploading payload through backdoor to wsk01
 ![image](https://user-images.githubusercontent.com/70959569/235376939-c9f553e5-6efb-4bf6-bca4-04ab6f7dcf56.png)
+
 #### changing of execution policy and execution of payload
 ![image](https://user-images.githubusercontent.com/70959569/235377440-6f44a614-be18-4e96-87b8-d3ab2c475c21.png)
 ![image](https://user-images.githubusercontent.com/70959569/235377446-db23f4a6-8e40-4610-8f05-b8968dc5b86c.png)
@@ -687,29 +697,37 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 ### Metasploit and Mimikatz collection and exfil
 #### Metasploit
 #### Mimikatz
+
 ##### loading of mimicatz and beginning of credential harvesting
 ![2023-04-30 21_34_49-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391815-31a9ddca-c0c8-4cf1-9dfd-80b6940788f7.png)
+
 ##### system collection
 ![2023-04-30 21_38_04-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391816-2367ff88-7a94-4af9-bb97-741e3ac21421.png)
+
 ##### network discovery 
 ![2023-04-30 21_38_49-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391817-e006fe6e-425c-4a1e-acd5-3be93cd26330.png)
 ![2023-04-30 21_39_17-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391818-78a21c88-791f-42f8-9fd1-e2634345b066.png)
 ![2023-04-30 21_39_42-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391821-51922231-d1cf-495a-8d33-f20fc4fda944.png)
 ![2023-04-30 21_41_43-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391822-60a704b1-d195-42ec-931f-859b45484286.png)
+
 ##### getting NT Authority
 ![2023-04-30 21_43_30-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391823-11a428a9-7edb-41c0-9704-7ba65e6a73b9.png)
+
 ##### domain information collection
 ![2023-04-30 22_09_20-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391825-7c62e80a-cd04-4b83-9c1b-732d645755e3.png)
+
 ##### Hive collection
 ![2023-04-30 22_10_40-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391826-452ea002-3c33-45fc-a5c3-506291607e3b.png)
 ![2023-04-30 22_11_05-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391827-5c80c84e-82e3-460d-b830-b6a74bf73ee3.png)
 ![2023-04-30 22_11_31-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391828-56b1cf73-afd7-42d5-a583-3e5d323a210e.png)
 ![2023-04-30 22_11_44-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391829-95396441-2d06-4d81-b2aa-d1477e3768ff.png)
+
 ##### log clearing
 ![2023-04-30 22_12_37-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391830-8b8576eb-272e-4ca5-8fe7-0827d5e37ff4.png)
 
 ## Simulated Threat Hunt
 ### Nginx Logs
+
 #### NMAP scan log results
 ![image](https://user-images.githubusercontent.com/70959569/235396612-4722d2af-34c2-45d4-bb45-43d07d93e445.png)
 ![image](https://user-images.githubusercontent.com/70959569/235396697-caa9e8e2-070a-4158-ab70-66f63c204a6c.png)
@@ -718,36 +736,46 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 ![image](https://user-images.githubusercontent.com/70959569/235396892-94bc509f-97ac-415e-b73a-67fc1b7416ca.png)
 ![image](https://user-images.githubusercontent.com/70959569/235396997-29463881-aeaf-4c05-a556-77c42c2a29e1.png)
 ![image](https://user-images.githubusercontent.com/70959569/235398594-c089d64a-1bbc-474d-ba1a-cd5a0f97442c.png)
+
 #### SSH root login
 ![image](https://user-images.githubusercontent.com/70959569/235399065-d8e46dde-f208-408c-aa85-d7618b87482c.png)
 ![image](https://user-images.githubusercontent.com/70959569/235399168-4f37a30c-1207-4256-a4d7-7dc06e8e8992.png)
+
 #### password cracking of jude acount
 ![image](https://user-images.githubusercontent.com/70959569/235399870-583f66fb-8501-48fc-85d5-7e75feb29ffb.png)
-![image](https://user-images.githubusercontent.com/70959569/235400677-e95f947b-e552-4c89-9bb2-49d6e0a91826.png)
-#### wget log that downloaded the payloads
-![image](https://user-images.githubusercontent.com/70959569/235399987-9af47185-8dea-4939-90ec-e25538d52b5a.png)
-#### Transfer and execution of payloads
 ![image](https://user-images.githubusercontent.com/70959569/235399274-ecdbc6f9-a5bf-4d8f-8f1a-04b226bd0977.png)
 ![image](https://user-images.githubusercontent.com/70959569/235401081-fdec2b36-8be7-4876-8cf3-e6a37dd43257.png)
+
+#### wget log that downloaded the payloads
+![image](https://user-images.githubusercontent.com/70959569/235399987-9af47185-8dea-4939-90ec-e25538d52b5a.png)
+
+#### Transfer and execution of payloads
+![image](https://user-images.githubusercontent.com/70959569/235400677-e95f947b-e552-4c89-9bb2-49d6e0a91826.png)
 ![image](https://user-images.githubusercontent.com/70959569/235399536-681c717a-9795-43d5-b221-d26a71fb3892.png)
 ![image](https://user-images.githubusercontent.com/70959569/235400899-47d485c5-4d1b-4e10-bdd3-718045d856f1.png)
 ![image](https://user-images.githubusercontent.com/70959569/235401261-dee4df65-387c-486e-8efb-f73b054369ea.png)
 ![image](https://user-images.githubusercontent.com/70959569/235403411-e5e58615-ad7d-42b3-afb6-cb905d24bfc2.png)
+
+#### Backdoor to WSK01
 ![image](https://user-images.githubusercontent.com/70959569/235403656-00c00b11-1403-4f10-8eb2-aba664554930.png)
 ![image](https://user-images.githubusercontent.com/70959569/235403907-ba45787a-082d-4138-8cfd-a305884951fc.png)
 
 ### WSK01 Logs
+#### Backdoor creation abd payload delivery
 ![image](https://user-images.githubusercontent.com/70959569/235404594-9937532b-f77b-411a-a9b2-e40d1f007a2d.png)
 ![image](https://user-images.githubusercontent.com/70959569/235404705-4c862fb1-93b7-408c-a3ee-6815b7f7454c.png)
 ![image](https://user-images.githubusercontent.com/70959569/235404901-11c82d38-711d-4d73-a649-0e8c282a4bb0.png)
+
+#### Crential and System information collection
 ![image](https://user-images.githubusercontent.com/70959569/235405042-879897e9-c9fc-4bb3-93a4-098fa3b11e1f.png)
 ![image](https://user-images.githubusercontent.com/70959569/235405067-0b36faa0-a169-4864-a79d-9e72dcb622fd.png)
 ![image](https://user-images.githubusercontent.com/70959569/235405099-5dc6b2c0-eee5-4208-b960-a4cc14987651.png)
+
+#### Log and indicator deleation 
 ![image](https://user-images.githubusercontent.com/70959569/235405173-c83598a2-a25a-4006-90c8-d3524d19a58a.png)
+
+#### closing of backdoor
 ![image](https://user-images.githubusercontent.com/70959569/235405188-bd43f0e1-c877-458e-b6f3-7bd1b3647162.png)
-
-
-
 
 
 ***
