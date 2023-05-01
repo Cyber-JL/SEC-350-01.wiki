@@ -8,21 +8,14 @@ This project is open ended in that you can choose to augment your existing wazuh
 
 Investigate a threat actor's TTPs.  For instance, Vice Society uses powershell living off the land techniques, creates hidden shares, and uses a particular file extension when encrypting files.  Mimic this behavior using bening executables and see if you can flag this activity.
 
-You may team with up to one other student on this project and it is expected that project teams will work independently of one another.  A natural division of labor would be for one student to model attacker behavior and the other to develop the means to detect it.
-
-- A note on grading, I drop the worst grade in labs and assignments and will drop the worst of the grades for Project 1 and 2.   This final project is not dropped, so please do apply yourselves.  You will need all three weeks to do it right.
 
 ## Deliverable 1 - A video demonstration where you 
-- Introduce your threat actor and the specific TTPs you are looking for.  Who are they and what is their attribution and motivation.  Provide an overview of a specific incident attributed to this attacker. (5 Points)
 - Create the conditions that generate the telemetry that are associated with at least three of your TTPs.  This could be logs, active processes, strange use of powershell, files, callouts to specific IPs or DNS ,hashes etc…(5 points)
 - Use your chosen detection tools to identify the host, process, file or activity that flags activity by your chosen threat actor.  Dashboards in wazuh or your selected SIEM are encouraged, alternatively, canned queries with your conditions are fine too.
 - Your demonstration should briefly cover the documentation you've written that documents any client modifications (example, enabling powershell logging), agent deployment and configuration, server monitoring configuration. (4 points)
-- Lastly, If you were on a team, discuss who did what and any difficulties encountered in the project.(1 point)
 
-## Notes:
-- Rehearse and organize. 
-- Record at High resolution
-- If teamed up, make sure both team members have a voice
+# Introduction
+APT43, also known as Kimsuky, is a well-known and large threat actor group that is state-backed by North Korea. The group's technical capabilities are sophisticated using very aggressive social engineering tactics. APT43 has had a large focus on South Korean and U.S. government organizations, academics, and think tanks that focus on geopolitical issues within Korea as well as foreign policy and nuclear security issues. The group specializes in espionage and cybercrime with the goal of collecting strategic intelligence. The group uses credential harvesting, social engineering, the use of spoofed domains and email addresses, and Domains masquerading as legitimate sites, as well as deploying malware. In 2018 APT43 used compromised sites as part of network infrastructure to deliver both PASSMARK and LATEOP malware, in 2021 APT43 conducted a credential harvesting campaign against religious groups, universities, and non-governmental organizations. In 2022 the threat actor has observed harvesting credentials targeting academics, journalists, politicians, bloggers, and other private sector individuals. APT43, in the height of COVID-19, employed malware that had been used by Lazarus. The group also uses tools that are publicly available including Invoke-Mimikatz, METASPLOIT, and QUASARRAT which are the main focus of the simulated attack.
 
 # Required Infrastructure: 
 - kali and attack network
@@ -704,6 +697,9 @@ You may team with up to one other student on this project and it is expected tha
 ![2023-04-30 22_11_44-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391829-95396441-2d06-4d81-b2aa-d1477e3768ff.png)
 ![2023-04-30 22_12_37-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391830-8b8576eb-272e-4ca5-8fe7-0827d5e37ff4.png)
 
+## Simulated Threat Hunt
+### Nginx Logs
+### WSK01 Logs
 
 ***
 
