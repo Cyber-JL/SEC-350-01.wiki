@@ -623,6 +623,8 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 #### execution privilege change and execution of metasploit backdoor on target
 ![image](https://user-images.githubusercontent.com/70959569/235368880-efaa6b0f-6bf3-4bb4-a6bd-93447a86d81e.png)
 #### Access through metasploit backdoor
+![2023-04-30 20_25_04-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391813-d5e87928-6b37-40cf-8830-34593f1a6ea3.png)
+![2023-04-30 20_25_16-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391814-82e54eac-3b89-4095-9a08-5c2d94bc451a.png)
 ![image](https://user-images.githubusercontent.com/70959569/235368890-68b0861a-942b-47b0-8992-0f2be8313da5.png)
 ![image](https://user-images.githubusercontent.com/70959569/235369468-66c47850-9dbf-4b87-9202-fa1073dc97dd.png)
 #### tarnsfer nginx.sh
@@ -685,25 +687,30 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 ### Metasploit and Mimikatz collection and exfil
 #### Metasploit
 #### Mimikatz
-![2023-04-30 20_25_04-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391813-d5e87928-6b37-40cf-8830-34593f1a6ea3.png)
-![2023-04-30 20_25_16-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391814-82e54eac-3b89-4095-9a08-5c2d94bc451a.png)
+##### loading of mimicatz and beginning of credential harvesting
 ![2023-04-30 21_34_49-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391815-31a9ddca-c0c8-4cf1-9dfd-80b6940788f7.png)
+##### system collection
 ![2023-04-30 21_38_04-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391816-2367ff88-7a94-4af9-bb97-741e3ac21421.png)
+##### network discovery 
 ![2023-04-30 21_38_49-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391817-e006fe6e-425c-4a1e-acd5-3be93cd26330.png)
 ![2023-04-30 21_39_17-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391818-78a21c88-791f-42f8-9fd1-e2634345b066.png)
 ![2023-04-30 21_39_42-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391821-51922231-d1cf-495a-8d33-f20fc4fda944.png)
 ![2023-04-30 21_41_43-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391822-60a704b1-d195-42ec-931f-859b45484286.png)
+##### getting NT Authority
 ![2023-04-30 21_43_30-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391823-11a428a9-7edb-41c0-9704-7ba65e6a73b9.png)
+##### domain information collection
 ![2023-04-30 22_09_20-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391825-7c62e80a-cd04-4b83-9c1b-732d645755e3.png)
+##### Hive collection
 ![2023-04-30 22_10_40-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391826-452ea002-3c33-45fc-a5c3-506291607e3b.png)
 ![2023-04-30 22_11_05-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391827-5c80c84e-82e3-460d-b830-b6a74bf73ee3.png)
 ![2023-04-30 22_11_31-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391828-56b1cf73-afd7-42d5-a583-3e5d323a210e.png)
 ![2023-04-30 22_11_44-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391829-95396441-2d06-4d81-b2aa-d1477e3768ff.png)
+##### log clearing
 ![2023-04-30 22_12_37-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391830-8b8576eb-272e-4ca5-8fe7-0827d5e37ff4.png)
 
 ## Simulated Threat Hunt
 ### Nginx Logs
-#### NMAP scan
+#### NMAP scan log results
 ![image](https://user-images.githubusercontent.com/70959569/235396612-4722d2af-34c2-45d4-bb45-43d07d93e445.png)
 ![image](https://user-images.githubusercontent.com/70959569/235396697-caa9e8e2-070a-4158-ab70-66f63c204a6c.png)
 ![image](https://user-images.githubusercontent.com/70959569/235396728-b8cf315b-c666-4fa7-ac37-f2ddefc3ccc7.png)
@@ -711,14 +718,18 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 ![image](https://user-images.githubusercontent.com/70959569/235396892-94bc509f-97ac-415e-b73a-67fc1b7416ca.png)
 ![image](https://user-images.githubusercontent.com/70959569/235396997-29463881-aeaf-4c05-a556-77c42c2a29e1.png)
 ![image](https://user-images.githubusercontent.com/70959569/235398594-c089d64a-1bbc-474d-ba1a-cd5a0f97442c.png)
+#### SSH root login
 ![image](https://user-images.githubusercontent.com/70959569/235399065-d8e46dde-f208-408c-aa85-d7618b87482c.png)
 ![image](https://user-images.githubusercontent.com/70959569/235399168-4f37a30c-1207-4256-a4d7-7dc06e8e8992.png)
+#### password cracking of jude acount
+![image](https://user-images.githubusercontent.com/70959569/235399870-583f66fb-8501-48fc-85d5-7e75feb29ffb.png)
+![image](https://user-images.githubusercontent.com/70959569/235400677-e95f947b-e552-4c89-9bb2-49d6e0a91826.png)
+#### wget log that downloaded the payloads
+![image](https://user-images.githubusercontent.com/70959569/235399987-9af47185-8dea-4939-90ec-e25538d52b5a.png)
+#### Transfer and execution of payloads
 ![image](https://user-images.githubusercontent.com/70959569/235399274-ecdbc6f9-a5bf-4d8f-8f1a-04b226bd0977.png)
 ![image](https://user-images.githubusercontent.com/70959569/235401081-fdec2b36-8be7-4876-8cf3-e6a37dd43257.png)
 ![image](https://user-images.githubusercontent.com/70959569/235399536-681c717a-9795-43d5-b221-d26a71fb3892.png)
-![image](https://user-images.githubusercontent.com/70959569/235399870-583f66fb-8501-48fc-85d5-7e75feb29ffb.png)
-![image](https://user-images.githubusercontent.com/70959569/235399987-9af47185-8dea-4939-90ec-e25538d52b5a.png)
-![image](https://user-images.githubusercontent.com/70959569/235400677-e95f947b-e552-4c89-9bb2-49d6e0a91826.png)
 ![image](https://user-images.githubusercontent.com/70959569/235400899-47d485c5-4d1b-4e10-bdd3-718045d856f1.png)
 ![image](https://user-images.githubusercontent.com/70959569/235401261-dee4df65-387c-486e-8efb-f73b054369ea.png)
 ![image](https://user-images.githubusercontent.com/70959569/235403411-e5e58615-ad7d-42b3-afb6-cb905d24bfc2.png)
