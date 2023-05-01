@@ -741,13 +741,19 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 #### SSH root login
 ![image](https://user-images.githubusercontent.com/70959569/235399065-d8e46dde-f208-408c-aa85-d7618b87482c.png)
 ![image](https://user-images.githubusercontent.com/70959569/235399168-4f37a30c-1207-4256-a4d7-7dc06e8e8992.png)
+![image](https://user-images.githubusercontent.com/70959569/235477315-83e8b745-6f67-4c75-a137-adb7b9cfeb17.png)
+
+#### ncat backdoor
+![2023-05-01 11_35_49-mgmt01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235481529-ef9793b2-fffa-4e99-9166-0c3b2f07cf29.png)
 
 #### password cracking of jude acount
 ![image](https://user-images.githubusercontent.com/70959569/235399870-583f66fb-8501-48fc-85d5-7e75feb29ffb.png)
 ![image](https://user-images.githubusercontent.com/70959569/235399274-ecdbc6f9-a5bf-4d8f-8f1a-04b226bd0977.png)
 ![image](https://user-images.githubusercontent.com/70959569/235401081-fdec2b36-8be7-4876-8cf3-e6a37dd43257.png)
+![image](https://user-images.githubusercontent.com/70959569/235477265-8e36aef0-929a-49c0-a2fa-37371ab02877.png)
 
 #### wget log that downloaded the payloads
+![2023-05-01 11_40_53-mgmt01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235481776-584c1a1b-21c2-4624-96ad-b15073a2673c.png)
 ![image](https://user-images.githubusercontent.com/70959569/235399987-9af47185-8dea-4939-90ec-e25538d52b5a.png)
 
 #### Transfer and execution of payloads
