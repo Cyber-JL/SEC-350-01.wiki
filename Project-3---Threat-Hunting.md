@@ -703,7 +703,41 @@ In 2022 the threat actor has observed harvesting credentials targeting academics
 
 ## Simulated Threat Hunt
 ### Nginx Logs
+#### NMAP scan
+![image](https://user-images.githubusercontent.com/70959569/235396612-4722d2af-34c2-45d4-bb45-43d07d93e445.png)
+![image](https://user-images.githubusercontent.com/70959569/235396697-caa9e8e2-070a-4158-ab70-66f63c204a6c.png)
+![image](https://user-images.githubusercontent.com/70959569/235396728-b8cf315b-c666-4fa7-ac37-f2ddefc3ccc7.png)
+![image](https://user-images.githubusercontent.com/70959569/235396793-0dbf9ab9-f859-4a3a-8ae5-621f1c6ad72a.png)
+![image](https://user-images.githubusercontent.com/70959569/235396892-94bc509f-97ac-415e-b73a-67fc1b7416ca.png)
+![image](https://user-images.githubusercontent.com/70959569/235396997-29463881-aeaf-4c05-a556-77c42c2a29e1.png)
+![image](https://user-images.githubusercontent.com/70959569/235398594-c089d64a-1bbc-474d-ba1a-cd5a0f97442c.png)
+![image](https://user-images.githubusercontent.com/70959569/235399065-d8e46dde-f208-408c-aa85-d7618b87482c.png)
+![image](https://user-images.githubusercontent.com/70959569/235399168-4f37a30c-1207-4256-a4d7-7dc06e8e8992.png)
+![image](https://user-images.githubusercontent.com/70959569/235399274-ecdbc6f9-a5bf-4d8f-8f1a-04b226bd0977.png)
+![image](https://user-images.githubusercontent.com/70959569/235401081-fdec2b36-8be7-4876-8cf3-e6a37dd43257.png)
+![image](https://user-images.githubusercontent.com/70959569/235399536-681c717a-9795-43d5-b221-d26a71fb3892.png)
+![image](https://user-images.githubusercontent.com/70959569/235399870-583f66fb-8501-48fc-85d5-7e75feb29ffb.png)
+![image](https://user-images.githubusercontent.com/70959569/235399987-9af47185-8dea-4939-90ec-e25538d52b5a.png)
+![image](https://user-images.githubusercontent.com/70959569/235400677-e95f947b-e552-4c89-9bb2-49d6e0a91826.png)
+![image](https://user-images.githubusercontent.com/70959569/235400899-47d485c5-4d1b-4e10-bdd3-718045d856f1.png)
+![image](https://user-images.githubusercontent.com/70959569/235401261-dee4df65-387c-486e-8efb-f73b054369ea.png)
+![image](https://user-images.githubusercontent.com/70959569/235403411-e5e58615-ad7d-42b3-afb6-cb905d24bfc2.png)
+![image](https://user-images.githubusercontent.com/70959569/235403656-00c00b11-1403-4f10-8eb2-aba664554930.png)
+![image](https://user-images.githubusercontent.com/70959569/235403907-ba45787a-082d-4138-8cfd-a305884951fc.png)
+
 ### WSK01 Logs
+![image](https://user-images.githubusercontent.com/70959569/235404594-9937532b-f77b-411a-a9b2-e40d1f007a2d.png)
+![image](https://user-images.githubusercontent.com/70959569/235404705-4c862fb1-93b7-408c-a3ee-6815b7f7454c.png)
+![image](https://user-images.githubusercontent.com/70959569/235404901-11c82d38-711d-4d73-a649-0e8c282a4bb0.png)
+![image](https://user-images.githubusercontent.com/70959569/235405042-879897e9-c9fc-4bb3-93a4-098fa3b11e1f.png)
+![image](https://user-images.githubusercontent.com/70959569/235405067-0b36faa0-a169-4864-a79d-9e72dcb622fd.png)
+![image](https://user-images.githubusercontent.com/70959569/235405099-5dc6b2c0-eee5-4208-b960-a4cc14987651.png)
+![image](https://user-images.githubusercontent.com/70959569/235405173-c83598a2-a25a-4006-90c8-d3524d19a58a.png)
+![image](https://user-images.githubusercontent.com/70959569/235405188-bd43f0e1-c877-458e-b6f3-7bd1b3647162.png)
+
+
+
+
 
 ***
 
