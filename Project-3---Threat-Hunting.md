@@ -688,6 +688,21 @@ You may team with up to one other student on this project and it is expected tha
 ### Metasploit and Mimikatz collection and exfil
 #### Metasploit
 #### Mimikatz
+![2023-04-30 20_25_04-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391813-d5e87928-6b37-40cf-8830-34593f1a6ea3.png)
+![2023-04-30 20_25_16-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391814-82e54eac-3b89-4095-9a08-5c2d94bc451a.png)
+![2023-04-30 21_34_49-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391815-31a9ddca-c0c8-4cf1-9dfd-80b6940788f7.png)
+![2023-04-30 21_38_04-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391816-2367ff88-7a94-4af9-bb97-741e3ac21421.png)
+![2023-04-30 21_38_49-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391817-e006fe6e-425c-4a1e-acd5-3be93cd26330.png)
+![2023-04-30 21_39_17-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391818-78a21c88-791f-42f8-9fd1-e2634345b066.png)
+![2023-04-30 21_39_42-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391821-51922231-d1cf-495a-8d33-f20fc4fda944.png)
+![2023-04-30 21_41_43-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391822-60a704b1-d195-42ec-931f-859b45484286.png)
+![2023-04-30 21_43_30-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391823-11a428a9-7edb-41c0-9704-7ba65e6a73b9.png)
+![2023-04-30 22_09_20-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391825-7c62e80a-cd04-4b83-9c1b-732d645755e3.png)
+![2023-04-30 22_10_40-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391826-452ea002-3c33-45fc-a5c3-506291607e3b.png)
+![2023-04-30 22_11_05-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391827-5c80c84e-82e3-460d-b830-b6a74bf73ee3.png)
+![2023-04-30 22_11_31-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391828-56b1cf73-afd7-42d5-a583-3e5d323a210e.png)
+![2023-04-30 22_11_44-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391829-95396441-2d06-4d81-b2aa-d1477e3768ff.png)
+![2023-04-30 22_12_37-kali01-SEC350-01-jude lindale](https://user-images.githubusercontent.com/70959569/235391830-8b8576eb-272e-4ca5-8fe7-0827d5e37ff4.png)
 
 
 ***
@@ -749,6 +764,15 @@ You may team with up to one other student on this project and it is expected tha
 
 ## Metasploit
 1. https://www.offsec.com/metasploit-unleashed/meterpreter-basics/
+1. https://docs.rapid7.com/metasploit/meterpreter-getsystem/
+1. https://www.offsec.com/metasploit-unleashed/mimikatz/
+1. https://pentesthacker.wordpress.com/2020/12/27/meterpreter-hash-dump-with-windows-10/
+1. https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-a-reverse-shell-in-metasploit.html
+1. https://infinitelogins.com/2020/01/25/msfvenom-reverse-shell-payload-cheatsheet/
+1. https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-a-reverse-shell-in-metasploit.html
+1. https://www.offsec.com/metasploit-unleashed/generating-payloads/
+1. https://www.geeksforgeeks.org/working-with-payload-metasploit-in-kali-linux/
+1. https://www.offsec.com/metasploit-unleashed/modules-and-locations/
 
 ## Eth-hack
 1. https://github.com/jude-lindale/SEC-335-01/wiki/Password-Cracking
